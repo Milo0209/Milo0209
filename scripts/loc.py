@@ -36,8 +36,8 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cards import render_activity_card, render_languages_card, render_loc_card  # noqa: E402
-from common import atomic_write, dump_json, validate_loc  # noqa: E402
+from cards import render_activity_card, render_languages_card, render_loc_card, render_refresh_card  # noqa: E402
+from common import atomic_write, dump_json, validate_loc, validate_tokens  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FULLNAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9._-]+$")
@@ -244,6 +244,7 @@ def main() -> int:
     out = validate_loc({
         "schema": 1,
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "since": since,
         "repos": len(repos),
         "commits": total_commits,
@@ -267,6 +268,9 @@ def main() -> int:
     atomic_write(Path(a.svg_dir) / "loc.svg", render_loc_card(out))
     atomic_write(Path(a.svg_dir) / "languages.svg", render_languages_card(out))
     atomic_write(Path(a.svg_dir) / "activity.svg", render_activity_card(out))
+    tok_p = p.parent / "tokens.json"
+    tok = validate_tokens(json.loads(tok_p.read_text())) if tok_p.exists() else None
+    atomic_write(Path(a.svg_dir) / "refresh.svg", render_refresh_card(out, tok))
     return 0
 
 

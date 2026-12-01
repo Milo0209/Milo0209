@@ -19,9 +19,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cards import render_tokens_card  # noqa: E402
+from cards import render_refresh_card, render_tokens_card  # noqa: E402
 from common import (  # noqa: E402
-    FIELDS, MACHINE_RE, atomic_write, dump_json, validate_tokens,
+    FIELDS, MACHINE_RE, atomic_write, dump_json, validate_loc, validate_tokens,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -117,6 +117,7 @@ def main() -> int:
     out = validate_tokens({
         "schema": 1,
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "since": since,
         "machines": machines,
         "total": total,
@@ -134,6 +135,9 @@ def main() -> int:
     atomic_write(data_path, dump_json(out))
     svg_dir = Path(a.svg_dir)
     atomic_write(svg_dir / "tokens.svg", render_tokens_card(out))
+    loc_p = data_path.parent / "loc.json"  # refresh card needs both pipelines' timestamps
+    loc = validate_loc(json.loads(loc_p.read_text())) if loc_p.exists() else None
+    atomic_write(svg_dir / "refresh.svg", render_refresh_card(loc, out))
     return 0
 
 

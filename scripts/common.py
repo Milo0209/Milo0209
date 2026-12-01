@@ -14,6 +14,7 @@ from pathlib import Path
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 MACHINE_RE = re.compile(r"^[a-z0-9]{1,8}$")
+GEN_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 LANG_RE = re.compile(r"^[A-Za-z+#]{1,12}$")
 FIELDS = ("input", "output", "cache_read", "cache_creation")
 MAX_INT = 10**13  # sanity cap, far above any realistic token count
@@ -31,10 +32,12 @@ def _int(v, what: str) -> int:
 
 def validate_tokens(data: dict) -> dict:
     """Allow-list validation of data/tokens.json. Raises on anything unexpected."""
-    if set(data) != {"schema", "updated", "since", "machines", "total"}:
+    if set(data) - {"generated_at"} != {"schema", "updated", "since", "machines", "total"}:
         raise ValidationError("unexpected top-level keys")
     if data["schema"] != 1:
         raise ValidationError("schema")
+    if "generated_at" in data and not (isinstance(data["generated_at"], str) and GEN_RE.match(data["generated_at"])):
+        raise ValidationError("generated_at")
     for k in ("updated", "since"):
         if not isinstance(data[k], str) or not DATE_RE.match(data[k]):
             raise ValidationError(k)
@@ -64,7 +67,7 @@ def validate_tokens(data: dict) -> dict:
 def validate_loc(data: dict) -> dict:
     """Allow-list validation of data/loc.json (sums only, no repo names)."""
     base = {"schema", "updated", "since", "repos", "commits", "total", "weekly"}
-    if set(data) - {"languages", "activity"} != base:
+    if set(data) - {"languages", "activity", "generated_at"} != base:
         raise ValidationError("unexpected top-level keys")
     langs = data.get("languages", {})
     if not isinstance(langs, dict) or len(langs) > 40:
@@ -82,6 +85,8 @@ def validate_loc(data: dict) -> dict:
         _int(n, "language lines")
     if data["schema"] != 1:
         raise ValidationError("schema")
+    if "generated_at" in data and not (isinstance(data["generated_at"], str) and GEN_RE.match(data["generated_at"])):
+        raise ValidationError("generated_at")
     for k in ("updated", "since"):
         if not isinstance(data[k], str) or not DATE_RE.match(data[k]):
             raise ValidationError(k)

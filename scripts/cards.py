@@ -616,3 +616,56 @@ PROJECTS = [
     ("explainer-video-pipeline", "Automated pipeline for short vertical videos: React scenes, local speech "
      "synthesis and recognition, procedural music.", ["zero cloud cost", "local TTS"], "first reel shipped", "film"),
 ]
+
+
+RW, RH = 990, 152
+
+
+def _fmt_ts(data: dict | None) -> tuple[str, str]:
+    """('21:15 UTC', 'Dec 1, 2026 · 22:15 Amsterdam') from generated_at, falling back to the date."""
+    from datetime import datetime, timezone
+    from zoneinfo import ZoneInfo
+
+    if not data:
+        return "–", "no data yet"
+    ts = data.get("generated_at")
+    if not ts:
+        d = date.fromisoformat(data["updated"])
+        return "–", d.strftime("%b %-d, %Y")
+    t = datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    local = t.astimezone(ZoneInfo("Europe/Amsterdam"))
+    return t.strftime("%H:%M UTC"), f"{t.strftime('%b %-d, %Y')} · {local.strftime('%H:%M')} Amsterdam"
+
+
+def render_refresh_card(loc: dict | None, tok: dict | None, force: str | None = None) -> str:
+    """Wide status strip: when each pipeline last refreshed and when the next refresh is due.
+    A README image cannot tick live (no scripts), so times are absolute and the card is
+    re-rendered by both pipelines whenever they run."""
+    tiles = [
+        ("Code stats", "GitHub Action · lines, languages, activity", _fmt_ts(loc),
+         "next: daily · scheduled 03:17 UTC (GitHub may delay it)"),
+        ("Claude Code tokens", "local hook · counted from session logs", _fmt_ts(tok),
+         "next: as soon as the next Claude Code session ends"),
+    ]
+    tw, gap, y = 450, 30, 60
+    out = []
+    for i, (name, sub, (clock, when), nxt) in enumerate(tiles):
+        x = 30 + i * (tw + gap)
+        out.append(
+            f'<g class="leg" style="animation-delay:{0.2 + i * 0.2:.2f}s">'
+            f'<rect x="{x}" y="{y}" width="{tw}" height="76" rx="12" style="fill:var(--bg);fill-opacity:.72;stroke:var(--border)"/>'
+            f'<g class="grade"><circle class="ping" cx="{x + 28}" cy="{y + 30}" r="6" style="fill:var(--num);animation-delay:{i * 0.9:.1f}s"/>'
+            f'<circle cx="{x + 28}" cy="{y + 30}" r="6" style="fill:var(--num)"/></g>'
+            f'<text class="val" x="{x + 48}" y="{y + 27}" style="font-size:14px">{name}</text>'
+            f'<text class="tiny" x="{x + 48}" y="{y + 43}">{sub}</text>'
+            f'<text x="{x + tw - 20}" y="{y + 32}" text-anchor="end" style="{MONO}font-size:21px;font-weight:700;fill:var(--num)">{clock}</text>'
+            f'<text class="tiny" x="{x + tw - 20}" y="{y + 47}" text-anchor="end">{when}</text>'
+            f'<line class="grid" x1="{x + 18}" y1="{y + 54}" x2="{x + tw - 18}" y2="{y + 54}"/>'
+            f'<text class="tiny" x="{x + 20}" y="{y + 68}" style="fill:var(--text)">{nxt}</text></g>'
+        )
+    body = (
+        '<text class="title" x="30" y="36">Refresh status · last updated</text>'
+        '<text class="tiny" x="960" y="36" text-anchor="end">times shown in UTC · re-rendered by the pipelines themselves</text>'
+        + "".join(out)
+    )
+    return _svg(RW, RH, body, "Refresh status: when the live stats were last updated and when the next update is due", force)

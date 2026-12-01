@@ -22,6 +22,8 @@
 
 <p align="center"><img src="assets/sec-stats.svg" width="100%" alt="Live stats" /></p>
 
+<p align="center"><img src="assets/refresh.svg" width="100%" alt="Refresh status: when the live stats were last updated and when the next update is due" /></p>
+
 <p align="center">
   <img src="assets/loc.svg" width="49%" alt="Lines of code added across all repositories" />
   <img src="assets/tokens.svg" width="49%" alt="Claude Code tokens processed" />

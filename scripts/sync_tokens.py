@@ -9,7 +9,7 @@ Layout (created by install step, NOT pulled from GitHub):
 Safety properties
 - Never executes code from the cloned repo (a hijacked GitHub account cannot run
   code on this machine through this hook).
-- Commits only data/tokens.json + assets/tokens.svg, by explicit path, after the
+- Commits only data/tokens.json + assets/tokens.svg + assets/refresh.svg, by explicit path, after the
   allow-list validator passed. Anything else in the working tree aborts.
 - Commit identity is the GitHub noreply address (no private e-mail in history).
 - Throttled (>= 30 min between pushes), non-blocking lock, hard timeouts, and it
@@ -29,7 +29,7 @@ HOME = Path.home() / ".claude-profile-stats"
 APP, REPO = HOME / "app", HOME / "repo"
 STAMP, LOG, LOCK = HOME / "last_push", HOME / "sync.log", HOME / "lock"
 MIN_INTERVAL = 30 * 60
-ALLOWED = {"data/tokens.json", "assets/tokens.svg"}
+ALLOWED = {"data/tokens.json", "assets/tokens.svg", "assets/refresh.svg"}
 IDENT = ["-c", "user.name=Milo0209", "-c", "user.email=217570049+Milo0209@users.noreply.github.com"]
 ENV = {k: v for k, v in os.environ.items() if k in ("PATH", "HOME", "LANG", "SSH_AUTH_SOCK")}
 ENV["GIT_TERMINAL_PROMPT"] = "0"
