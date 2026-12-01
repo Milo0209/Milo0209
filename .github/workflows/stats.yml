@@ -16,6 +16,7 @@ concurrency:
 jobs:
   # Job 1 holds the read-only token for private repos but has NO write access.
   compute:
+    name: Compute stats (read-only)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -50,13 +51,17 @@ jobs:
 
   # Job 2 may write to the repo but never sees the personal access token.
   commit:
+    name: Publish stats (write, no PAT)
     needs: compute
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
     steps:
+      # No credentials are left in .git/config; the token is handed to the push step only.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -68,8 +73,16 @@ jobs:
         run: python3 -I scripts/validate.py
 
       - name: Commit and push (only the five stats files)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+          echo "::add-mask::$AUTH"
+          # token reaches git via environment config only (never argv, never .git/config)
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $AUTH"
           for f in $(git status --porcelain | awk '{print $2}'); do
             case "$f" in
               data/loc.json|assets/loc.svg|assets/languages.svg|assets/activity.svg|assets/refresh.svg) ;;
