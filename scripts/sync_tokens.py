@@ -59,9 +59,16 @@ def main() -> None:
         log("not installed")
         return
 
-    if git("pull", "--ff-only", "--quiet").returncode != 0:
-        log("pull failed")
+    # The clone only holds generated data (never hand-edited), and a throttled run leaves
+    # modified files behind. Plain `git pull` refuses on a dirty tree (and with pull.rebase),
+    # so always sync hard to origin: fetch, reset, drop leftovers. Counts are rebuilt from the ledger.
+    if git("fetch", "--quiet", "origin").returncode != 0:
+        log("fetch failed")
         return
+    if git("reset", "--hard", "--quiet", "origin/main").returncode != 0:
+        log("reset failed")
+        return
+    git("clean", "-fdq", "--", "data", "assets")
 
     t = run([sys.executable, "-I", str(APP / "scripts" / "tokens.py"),
              "--data", str(REPO / "data" / "tokens.json"),
