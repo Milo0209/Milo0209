@@ -482,6 +482,7 @@ ICONS = {  # 24x24 line icons
     "chart": '<path d="M3 17l5-6 4 3 8-10" /><path d="M3 21h18" /><circle cx="20" cy="4" r="1.6"/>',
     "flask": '<path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 006.3 21h11.4a2 2 0 001.8-2.5L14 9V3"/><path d="M7.5 15h9"/>',
     "film": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9l5 3-5 3z"/><path d="M3 9h2M3 15h2M19 9h2M19 15h2"/>',
+    "notes": '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M10 11.5l4.5 2.5-4.5 2.5z"/>',
     "key": '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',
     "pin": '<path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 14v7"/>',
     "shield": '<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
@@ -615,6 +616,8 @@ PROJECTS = [
      "strict paper-first release gate.", ["748 tests", "100 variants"], "in development", "flask"),
     ("explainer-video-pipeline", "Automated pipeline for short vertical videos: React scenes, local speech "
      "synthesis and recognition, procedural music.", ["zero cloud cost", "local TTS"], "first reel shipped", "film"),
+    ("video-knowledge-pipeline", "Turns saved how-to clips into sourced, searchable notes: frames, on-device "
+     "speech-to-text, and ideas that resurface while I build.", ["on-device speech", "83 tests"], "in use", "notes"),
 ]
 
 

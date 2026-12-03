@@ -9,9 +9,12 @@
 <p align="center"><img src="assets/sec-featured.svg" width="100%" alt="Featured projects" /></p>
 
 <p align="center">
-  <a href="https://github.com/Milo0209/signal-scanner"><img src="assets/project-signal-scanner.svg" width="32%" alt="signal-scanner – 24/7 scanner that scores live market data, paper trading" /></a>
-  <a href="https://github.com/Milo0209/strategy-research-lab"><img src="assets/project-strategy-research-lab.svg" width="32%" alt="strategy-research-lab – cost-aware idea finder with 100 strategy variants" /></a>
-  <a href="https://github.com/Milo0209/explainer-video-pipeline"><img src="assets/project-explainer-video-pipeline.svg" width="32%" alt="explainer-video-pipeline – automated vertical explainer videos" /></a>
+  <a href="https://github.com/Milo0209/signal-scanner"><img src="assets/project-signal-scanner.svg" width="49%" alt="signal-scanner – 24/7 scanner that scores live market data, paper trading" /></a>
+  <a href="https://github.com/Milo0209/strategy-research-lab"><img src="assets/project-strategy-research-lab.svg" width="49%" alt="strategy-research-lab – cost-aware idea finder with 100 strategy variants" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/Milo0209/explainer-video-pipeline"><img src="assets/project-explainer-video-pipeline.svg" width="49%" alt="explainer-video-pipeline – automated vertical explainer videos" /></a>
+  <a href="https://github.com/Milo0209/video-knowledge-pipeline"><img src="assets/project-video-knowledge-pipeline.svg" width="49%" alt="video-knowledge-pipeline – turns saved how-to clips into sourced, searchable notes" /></a>
 </p>
 
 <p align="center"><img src="assets/sec-workflow.svg" width="100%" alt="How I work" /></p>
