@@ -677,8 +677,9 @@ PROJECTS = [
      "Strategy variants compete in paper trading.", ["24/7", "scoring", "paper trading"], "paper mode", "chart"),
     ("strategy-research-lab", "Cost-aware idea finder: 100 competing strategy variants, a dashboard and a "
      "strict paper-first release gate.", ["748 tests", "100 variants"], "in development", "flask"),
-    ("explainer-video-pipeline", "Automated pipeline for short vertical videos: React scenes, local speech "
-     "synthesis and recognition, procedural music.", ["zero cloud cost", "local TTS"], "first reel shipped", "film"),
+    ("explainer-video-pipeline", "Self-running studio for short vertical videos: writes, renders, checks, "
+     "schedules and posts on its own, then learns its best posting time.", ["zero cloud cost", "24/7 autopilot"],
+     "runs itself", "film"),
     ("video-knowledge-pipeline", "Turns saved how-to clips into sourced, searchable notes: frames, on-device "
      "speech-to-text, and ideas that resurface while I build.", ["on-device speech", "83 tests"], "in use", "notes"),
 ]
