@@ -114,7 +114,7 @@ def excluded(path: str, cfg: dict) -> bool:
         seg = pat.rstrip("/")
         if seg in parts[:-1]:
             return True
-    return any(fnmatch.fnmatch(base, pat) for pat in cfg["exclude_file_patterns"])
+    return any(fnmatch.fnmatch(base, pat) or fnmatch.fnmatch(path, pat) for pat in cfg["exclude_file_patterns"])
 
 
 def monday(d: str) -> str:
@@ -163,16 +163,14 @@ def count_repo(full: str, token: str, since: str, cfg: dict, tmp: Path,
 
     commits, weekly, langs, days = 0, {}, {}, {}
     ext_map = cfg.get("languages", {})
-    mine, wk = False, ""
+    mine, wk, day, counted = False, "", "", True
     for raw in proc.stdout.decode("utf-8", errors="ignore").splitlines():
         if raw.startswith("@@\x01"):
             _, email, day = raw.split("\x01")
             email = email.lower()
             mine = email in emails or bool(noreply.match(email))
             wk = monday(day)
-            if mine:
-                commits += 1
-                days[day] = days.get(day, 0) + 1
+            counted = False  # a commit counts once it touches a counted file (not: generated stats only)
             continue
         if not mine or not raw:
             continue
@@ -185,6 +183,10 @@ def count_repo(full: str, token: str, since: str, cfg: dict, tmp: Path,
             continue
         if excluded(parts[2], cfg) or a > cap:  # cap: huge single-file adds = generated/data
             continue
+        if not counted:
+            counted = True
+            commits += 1
+            days[day] = days.get(day, 0) + 1
         acc = weekly.setdefault(wk, [0, 0])
         acc[0] += a
         acc[1] += d

@@ -4,7 +4,7 @@ name: Update stats
 # so nobody else can ever run this with access to the secrets.
 on:
   schedule:
-    - cron: "17 3 * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions: {}

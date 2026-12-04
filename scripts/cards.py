@@ -304,6 +304,69 @@ def render_languages_card(data: dict, force: str | None = None) -> str:
 """
 
 
+FAMILIES = {  # model family on the cost card: label, colour
+    "opus": ("Opus", "#3b82f6"), "fable": ("Fable", "#a371f7"), "sonnet": ("Sonnet", "#2dd4bf"),
+    "haiku": ("Haiku", "#ffd43b"), "estimated": ("Estimated", "#6e7681"),
+}
+
+
+def render_cost_card(data: dict, force: str | None = None) -> str:
+    """Wide card: what the Claude Code usage would cost at API list prices. data must be validated."""
+    fams = data.get("cost", {})
+    total = sum(fams.values())
+    ranked = sorted(((k, c) for k, c in fams.items() if c >= 100),  # under $1 is not worth a legend entry
+                    key=lambda kv: (kv[0] == "estimated", -kv[1])) or [("estimated", 0)]
+
+    def usd(cents: int) -> str:
+        return f"${cents / 100:,.0f}"
+
+    # last 30 days of cost, summed over all machines
+    end = date.fromisoformat(data["updated"])
+    days = [(end - timedelta(days=29 - i)).isoformat() for i in range(30)]
+    series = [sum(m.get("cost", {}).get("daily", {}).get(d, 0) for m in data["machines"].values()) for d in days]
+    line, area, (lx, ly) = _sparkline(series, 600, 52, 355, 40)
+
+    x0, bw, by, bh, gap = 30, 930, 112, 14, 2
+    usable, shown = bw - gap * (len(ranked) - 1), sum(c for _, c in ranked) or 1
+    segs, legend, x = [], [], float(x0)
+    for i, (k, c) in enumerate(ranked):
+        label, col = FAMILIES.get(k, (k.capitalize(), FAMILIES["estimated"][1]))
+        w = max(usable * c / shown, 4)
+        segs.append(f'<rect class="seg" x="{x:.1f}" y="{by}" width="{w:.1f}" height="{bh}" fill="{col}" '
+                    f'style="animation-delay:{i * 0.12:.2f}s"/>')
+        x += w + gap
+        cx = x0 + bw / len(ranked) * i
+        legend.append(
+            f'<g class="leg" style="animation-delay:{0.5 + i * 0.1:.2f}s">'
+            f'<circle cx="{cx + 5:.1f}" cy="153" r="5" fill="{col}"/>'
+            f'<text class="lbl" x="{cx + 17:.1f}" y="157">{label}</text>'
+            f'<text class="val" x="{cx + 17:.1f}" y="176" style="font-size:15px">{usd(c)}</text></g>'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{LW}" height="{LH}" viewBox="0 0 {LW} {LH}" role="img" aria-label="Claude Code usage would cost about {usd(total)} at public API list prices">
+<title>Claude Code usage at API list prices</title>
+{_style(force)}
+{_frame(LW, LH)}
+<text class="title" x="30" y="36">Claude Code · API-equivalent cost</text>
+<text class="tiny" x="960" y="36" text-anchor="end">cost per day · last 30 days</text>
+<text class="big" x="30" y="86">{usd(total)}</text>
+<text class="lbl" x="{30 + 24 + 20 * len(usd(total))}" y="86" style="font-size:15px">at public <tspan class="val" style="font-size:15px">API list prices</tspan></text>
+<defs>
+<clipPath id="bar"><rect x="{x0}" y="{by}" width="{bw}" height="{bh}" rx="7"/></clipPath>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--line)" stop-opacity=".28"/><stop offset="1" stop-color="var(--line)" stop-opacity="0"/></linearGradient>
+</defs>
+<path class="area" d="{area}"/>
+<path class="spark" d="{line}"/>
+<circle class="dot" cx="{lx:.1f}" cy="{ly:.1f}" r="3.5"/>
+<g clip-path="url(#bar)">{"".join(segs)}<rect class="shine" x="-140" y="{by}" width="120" height="{bh}"/></g>
+{"".join(legend)}
+<text class="tiny" x="30" y="197">estimate · priced per model and token type, no discounts · "Estimated" = sessions without a recorded model, at the average rate</text>
+<text class="tiny" x="960" y="197" text-anchor="end">updated {data["updated"]}</text>
+</svg>
+"""
+
+
 HW, HH = 990, 230
 
 
@@ -646,9 +709,9 @@ def render_refresh_card(loc: dict | None, tok: dict | None, force: str | None = 
     re-rendered by both pipelines whenever they run."""
     tiles = [
         ("Code stats", "GitHub Action · lines, languages, activity", _fmt_ts(loc),
-         "next: daily · scheduled 03:17 UTC (GitHub may delay it)"),
-        ("Claude Code tokens", "local hook · counted from session logs", _fmt_ts(tok),
-         "next: as soon as the next Claude Code session ends"),
+         "next: every 6 hours (GitHub may delay a run)"),
+        ("Claude Code tokens + cost", "local hook · counted from session logs", _fmt_ts(tok),
+         "next: when a Claude Code session ends · at most every 2 hours"),
     ]
     tw, gap, y = 450, 30, 60
     out = []

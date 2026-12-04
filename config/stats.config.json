@@ -24,6 +24,8 @@
       ".idea/"
     ],
     "exclude_file_patterns": [
+      "data/tokens.json",
+      "data/loc.json",
       "package-lock.json",
       "yarn.lock",
       "pnpm-lock.yaml",
@@ -88,6 +90,46 @@
       "php": "PHP",
       "dart": "Dart",
       "lua": "Lua"
+    }
+  },
+  "cost": {
+    "price_fields": [
+      "input",
+      "output",
+      "cache_read",
+      "cache_write_5m",
+      "cache_write_1h"
+    ],
+    "prices_checked": "2026-12-04",
+    "usd_per_mtok": {
+      "claude-opus-5-5": [
+        4,
+        20,
+        0.2,
+        5,
+        8
+      ],
+      "claude-fable-5-2": [
+        8,
+        40,
+        0.2,
+        10,
+        16
+      ],
+      "claude-sonnet-5-5": [
+        2,
+        10,
+        0.1,
+        2.5,
+        4
+      ],
+      "claude-haiku-5-5": [
+        0.1,
+        0.5,
+        0.01,
+        0.125,
+        0.2
+      ]
     }
   }
 }

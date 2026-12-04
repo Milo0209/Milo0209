@@ -32,6 +32,8 @@
   <img src="assets/tokens.svg" width="49%" alt="Claude Code tokens processed" />
 </p>
 
+<p align="center"><img src="assets/cost.svg" width="100%" alt="What the Claude Code usage would cost at public API list prices (estimate)" /></p>
+
 <p align="center"><img src="assets/languages.svg" width="100%" alt="Programming languages by lines written" /></p>
 
 <p align="center"><img src="assets/activity.svg" width="100%" alt="Commit activity heatmap" /></p>

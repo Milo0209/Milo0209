@@ -12,10 +12,11 @@ import re
 import tempfile
 from pathlib import Path
 
-DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-MACHINE_RE = re.compile(r"^[a-z0-9]{1,8}$")
-GEN_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
-LANG_RE = re.compile(r"^[A-Za-z+#]{1,12}$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\Z")
+MACHINE_RE = re.compile(r"^[a-z0-9]{1,8}\Z")
+GEN_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\Z")
+LANG_RE = re.compile(r"^[A-Za-z+#]{1,12}\Z")
+FAMILY_RE = re.compile(r"^[a-z]{1,12}\Z")  # model family on the cost card (opus, estimated, ...)
 FIELDS = ("input", "output", "cache_read", "cache_creation")
 MAX_INT = 10**13  # sanity cap, far above any realistic token count
 
@@ -30,10 +31,22 @@ def _int(v, what: str) -> int:
     return v
 
 
+def _cents(d, what: str) -> None:
+    """{family: integer cents} - the only shape cost data may be published in."""
+    if not isinstance(d, dict) or len(d) > 12:
+        raise ValidationError(what)
+    for k, v in d.items():
+        if not isinstance(k, str) or not FAMILY_RE.match(k):
+            raise ValidationError(f"{what} family")
+        _int(v, what)
+
+
 def validate_tokens(data: dict) -> dict:
     """Allow-list validation of data/tokens.json. Raises on anything unexpected."""
-    if set(data) - {"generated_at"} != {"schema", "updated", "since", "machines", "total"}:
+    if set(data) - {"generated_at", "cost"} != {"schema", "updated", "since", "machines", "total"}:
         raise ValidationError("unexpected top-level keys")
+    if "cost" in data:
+        _cents(data["cost"], "cost")
     if data["schema"] != 1:
         raise ValidationError("schema")
     if "generated_at" in data and not (isinstance(data["generated_at"], str) and GEN_RE.match(data["generated_at"])):
@@ -46,8 +59,19 @@ def validate_tokens(data: dict) -> dict:
     for name, m in data["machines"].items():
         if not MACHINE_RE.match(name):
             raise ValidationError("machine name")
-        if set(m) != set(FIELDS) | {"daily"}:
+        if set(m) - {"cost"} != set(FIELDS) | {"daily"}:
             raise ValidationError("machine keys")
+        if "cost" in m:
+            c = m["cost"]
+            if not isinstance(c, dict) or set(c) != {"families", "daily"}:
+                raise ValidationError("machine cost")
+            _cents(c["families"], "machine cost")
+            if not isinstance(c["daily"], dict) or len(c["daily"]) > 5000:
+                raise ValidationError("cost days")
+            for day, x in c["daily"].items():
+                if not DATE_RE.match(day):
+                    raise ValidationError("cost day")
+                _int(x, "cost day")
         for f in FIELDS:
             _int(m[f], f)
         if len(m["daily"]) > 5000:
