@@ -1,13 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="230" height="46" viewBox="0 0 230 46" role="img" aria-label="Connect on LinkedIn"><title>Connect on LinkedIn</title><style>
-:root {
-  --bg:#f6f8fa; --border:#d0d7de; --title:#3b6fd4; --num:#0f8f7f; --text:#57606a;
-  --muted:#8c959f; --accent:#8250df; --line:#3b6fd4; --grid:#d8dee4;
-}
+:root { --bg:#f8f4fb; --border:#e2d8ec; --title:#cf4f18; --num:#b0680c; --text:#46416b; --muted:#8a84a6; --accent:#c2457e; --line:#cf4f18; --grid:#ddd2ea; }
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg:#1a1b27; --border:#2a2d42; --title:#70a5fd; --num:#38bdae; --text:#a9b1d6;
-    --muted:#6b7394; --accent:#bf91f3; --line:#70a5fd; --grid:#2a2d42;
-  }
+  :root { --bg:#0c0b1d; --border:#2a2348; --title:#ff8a4c; --num:#ffc46b; --text:#c3c8ee; --muted:#7a7aa8; --accent:#e0609a; --line:#ff8a4c; --grid:#2c2750; }
 }
 
 text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
@@ -26,7 +20,7 @@ text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
 .grade { animation: grade 20s ease-in-out infinite; }
 .blob { animation: drift 14s ease-in-out infinite alternate; }
 .blob2 { animation: drift 18s ease-in-out infinite alternate-reverse; }
-@keyframes grade { 0%, 100% { filter: hue-rotate(-40deg); } 50% { filter: hue-rotate(45deg); } }
+@keyframes grade { 0%, 100% { filter: hue-rotate(-28deg); } 50% { filter: hue-rotate(16deg); } }
 @keyframes drift { to { transform: translate(60px, 18px); } }
 .seg { transform-box: fill-box; transform-origin: 0 50%;
        animation: grow .9s cubic-bezier(.2,.8,.2,1) backwards; }

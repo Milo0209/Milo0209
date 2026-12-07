@@ -1,15 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="495" height="210" viewBox="0 0 495 210" role="img" aria-label="Claude Code token usage: 4.90B tokens in total">
 <title>Claude Code token usage</title>
 <style>
-:root {
-  --bg:#f6f8fa; --border:#d0d7de; --title:#3b6fd4; --num:#0f8f7f; --text:#57606a;
-  --muted:#8c959f; --accent:#8250df; --line:#3b6fd4; --grid:#d8dee4;
-}
+:root { --bg:#f8f4fb; --border:#e2d8ec; --title:#cf4f18; --num:#b0680c; --text:#46416b; --muted:#8a84a6; --accent:#c2457e; --line:#cf4f18; --grid:#ddd2ea; }
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg:#1a1b27; --border:#2a2d42; --title:#70a5fd; --num:#38bdae; --text:#a9b1d6;
-    --muted:#6b7394; --accent:#bf91f3; --line:#70a5fd; --grid:#2a2d42;
-  }
+  :root { --bg:#0c0b1d; --border:#2a2348; --title:#ff8a4c; --num:#ffc46b; --text:#c3c8ee; --muted:#7a7aa8; --accent:#e0609a; --line:#ff8a4c; --grid:#2c2750; }
 }
 
 text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
@@ -28,7 +22,7 @@ text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
 .grade { animation: grade 20s ease-in-out infinite; }
 .blob { animation: drift 14s ease-in-out infinite alternate; }
 .blob2 { animation: drift 18s ease-in-out infinite alternate-reverse; }
-@keyframes grade { 0%, 100% { filter: hue-rotate(-40deg); } 50% { filter: hue-rotate(45deg); } }
+@keyframes grade { 0%, 100% { filter: hue-rotate(-28deg); } 50% { filter: hue-rotate(16deg); } }
 @keyframes drift { to { transform: translate(60px, 18px); } }
 .seg { transform-box: fill-box; transform-origin: 0 50%;
        animation: grow .9s cubic-bezier(.2,.8,.2,1) backwards; }
@@ -48,7 +42,7 @@ text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
 <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
 <stop offset="0" stop-color="var(--line)" stop-opacity=".28"/><stop offset="1" stop-color="var(--line)" stop-opacity="0"/>
 </linearGradient></defs>
-<rect class="card" x=".5" y=".5" width="494" height="209" rx="10" style="stroke:none"/><defs><clipPath id="hc"><rect width="495" height="210" rx="10"/></clipPath><radialGradient id="b1"><stop offset="0" style="stop-color:var(--title)" stop-opacity=".30"/><stop offset="1" style="stop-color:var(--title)" stop-opacity="0"/></radialGradient><radialGradient id="b2"><stop offset="0" style="stop-color:var(--accent)" stop-opacity=".26"/><stop offset="1" style="stop-color:var(--accent)" stop-opacity="0"/></radialGradient><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" style="fill:var(--grid)"/></pattern></defs><g clip-path="url(#hc)"><rect width="495" height="210" fill="url(#dots)"/><g class="grade"><circle class="blob" cx="84" cy="32" r="210" fill="url(#b1)"/><circle class="blob2" cx="406" cy="200" r="210" fill="url(#b2)"/></g></g><rect class="card" x=".5" y=".5" width="494" height="209" rx="10" style="fill:none"/>
+<rect class="card" x=".5" y=".5" width="494" height="209" rx="10" style="stroke:none"/><defs><clipPath id="hc"><rect width="495" height="210" rx="10"/></clipPath><radialGradient id="b1"><stop offset="0" style="stop-color:var(--title)" stop-opacity=".30"/><stop offset="1" style="stop-color:var(--title)" stop-opacity="0"/></radialGradient><radialGradient id="b2"><stop offset="0" style="stop-color:var(--accent)" stop-opacity=".26"/><stop offset="1" style="stop-color:var(--accent)" stop-opacity="0"/></radialGradient><pattern id="dots" width="44" height="44" patternUnits="userSpaceOnUse" style="font:11px monospace;fill:var(--grid)"><text x="2" y="9">.</text><text x="24" y="31">.</text><text x="26" y="9">+</text><text x="4" y="31">'</text></pattern></defs><g clip-path="url(#hc)"><rect width="495" height="210" fill="url(#dots)"/><g class="grade"><circle class="blob" cx="84" cy="32" r="210" fill="url(#b1)"/><circle class="blob2" cx="406" cy="200" r="210" fill="url(#b2)"/></g></g><rect class="card" x=".5" y=".5" width="494" height="209" rx="10" style="fill:none"/>
 <text class="title" x="25" y="33">Claude Code · Tokens</text>
 <text class="big" x="25" y="88">4.90B</text>
 <text class="lbl" x="25" y="108">tokens processed in total</text>

@@ -17,6 +17,14 @@
   <a href="https://github.com/Milo0209/video-knowledge-pipeline"><img src="assets/project-video-knowledge-pipeline.svg" width="49%" alt="video-knowledge-pipeline – turns saved how-to clips into sourced, searchable notes" /></a>
 </p>
 
+<p align="center"><img src="assets/sec-art.svg" width="100%" alt="After hours" /></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/art-night.gif" />
+    <img src="assets/art-dawn.gif" width="100%" alt="Ember Hollow – an animated winter night drawn entirely in text characters: a campfire, pine trees, a cabin, falling snow and a moon" />
+  </picture>
+</p>
+
 <p align="center"><img src="assets/sec-workflow.svg" width="100%" alt="How I work" /></p>
 <p align="center"><img src="assets/workflow.svg" width="100%" alt="Spec first, staged delivery, tests as gate, deploy over SSH with auto-rollback, observable" /></p>
 

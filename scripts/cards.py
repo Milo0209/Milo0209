@@ -10,24 +10,20 @@ from datetime import date, timedelta
 
 W, H = 495, 210
 
-# Palette: dark = "tokyonight" (matches the streak card), light = GitHub-ish.
-CSS_THEME = """
-:root {
-  --bg:#f6f8fa; --border:#d0d7de; --title:#3b6fd4; --num:#0f8f7f; --text:#57606a;
-  --muted:#8c959f; --accent:#8250df; --line:#3b6fd4; --grid:#d8dee4;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg:#1a1b27; --border:#2a2d42; --title:#70a5fd; --num:#38bdae; --text:#a9b1d6;
-    --muted:#6b7394; --accent:#bf91f3; --line:#70a5fd; --grid:#2a2d42;
-  }
-}
+# Palette: "Ember Hollow" (the ASCII art banner): dark = night (deep navy, ember orange, flame gold,
+# moonlit text, dusk pink), light = dawn (pale lavender, darker ember and amber for contrast).
+_NIGHT = ("--bg:#0c0b1d; --border:#2a2348; --title:#ff8a4c; --num:#ffc46b; --text:#c3c8ee;"
+          " --muted:#7a7aa8; --accent:#e0609a; --line:#ff8a4c; --grid:#2c2750;")
+_DAWN = ("--bg:#f8f4fb; --border:#e2d8ec; --title:#cf4f18; --num:#b0680c; --text:#46416b;"
+         " --muted:#8a84a6; --accent:#c2457e; --line:#cf4f18; --grid:#ddd2ea;")
+CSS_THEME = f"""
+:root {{ {_DAWN} }}
+@media (prefers-color-scheme: dark) {{
+  :root {{ {_NIGHT} }}
+}}
 """
-CSS_LIGHT = CSS_THEME.split("@media")[0]
-CSS_DARK = (
-    ":root {--bg:#1a1b27; --border:#2a2d42; --title:#70a5fd; --num:#38bdae; --text:#a9b1d6;"
-    "--muted:#6b7394; --accent:#bf91f3; --line:#70a5fd; --grid:#2a2d42;}"
-)
+CSS_LIGHT = f":root {{ {_DAWN} }}"
+CSS_DARK = f":root {{ {_NIGHT} }}"
 
 CSS_BASE = """
 text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
@@ -46,7 +42,7 @@ text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
 .grade { animation: grade 20s ease-in-out infinite; }
 .blob { animation: drift 14s ease-in-out infinite alternate; }
 .blob2 { animation: drift 18s ease-in-out infinite alternate-reverse; }
-@keyframes grade { 0%, 100% { filter: hue-rotate(-40deg); } 50% { filter: hue-rotate(45deg); } }
+@keyframes grade { 0%, 100% { filter: hue-rotate(-28deg); } 50% { filter: hue-rotate(16deg); } }
 @keyframes drift { to { transform: translate(60px, 18px); } }
 .seg { transform-box: fill-box; transform-origin: 0 50%;
        animation: grow .9s cubic-bezier(.2,.8,.2,1) backwards; }
@@ -74,8 +70,8 @@ def _frame(w: int, h: int, rx: int = 10) -> str:
         '<stop offset="1" style="stop-color:var(--title)" stop-opacity="0"/></radialGradient>'
         '<radialGradient id="b2"><stop offset="0" style="stop-color:var(--accent)" stop-opacity=".26"/>'
         '<stop offset="1" style="stop-color:var(--accent)" stop-opacity="0"/></radialGradient>'
-        '<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">'
-        '<circle cx="2" cy="2" r="1" style="fill:var(--grid)"/></pattern></defs>'
+        '<pattern id="dots" width="44" height="44" patternUnits="userSpaceOnUse" style="font:11px monospace;fill:var(--grid)">'
+        '<text x="2" y="9">.</text><text x="24" y="31">.</text><text x="26" y="9">+</text><text x="4" y="31">\'</text></pattern></defs>'
         f'<g clip-path="url(#hc)"><rect width="{w}" height="{h}" fill="url(#dots)"/>'
         f'<g class="grade"><circle class="blob" cx="{w * 0.17:.0f}" cy="{h * 0.15:.0f}" r="{max(h, w * 0.22):.0f}" fill="url(#b1)"/>'
         f'<circle class="blob2" cx="{w * 0.82:.0f}" cy="{h * 0.95:.0f}" r="{max(h, w * 0.24):.0f}" fill="url(#b2)"/></g></g>'
