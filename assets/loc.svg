@@ -13,11 +13,6 @@ text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
 .lbl { font-size: 12px; fill: var(--text); }
 .val { font-size: 12px; font-weight: 600; fill: var(--text); }
 .tiny { font-size: 10px; fill: var(--muted); }
-.spark { fill: none; stroke: var(--line); stroke-width: 2; stroke-linejoin: round;
-         stroke-linecap: round; stroke-dasharray: 1000; stroke-dashoffset: 1000;
-         animation: draw 1.6s ease-out forwards; }
-.area { fill: url(#g); opacity: 0; animation: fade 1.2s ease-out .5s forwards; }
-.dot { fill: var(--accent); opacity: 0; animation: fade .4s ease-out 1.6s forwards; }
 .grid { stroke: var(--grid); stroke-width: 1; }
 .grade { animation: grade 20s ease-in-out infinite; }
 .blob { animation: drift 14s ease-in-out infinite alternate; }
@@ -31,26 +26,15 @@ text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
 @keyframes sweep { from { transform: translateX(0); } to { transform: translateX(1100px); } }
 @keyframes grow { from { transform: scaleX(0); } }
 @keyframes rise { from { opacity: 0; transform: translateY(5px); } }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-@keyframes fade { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .spark { animation: none; stroke-dashoffset: 0; }
-  .area, .dot { animation: none; opacity: 1; }
   .seg, .leg, .shine, .grade, .blob, .blob2 { animation: none; }
 }
 </style>
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="var(--line)" stop-opacity=".28"/><stop offset="1" stop-color="var(--line)" stop-opacity="0"/>
-</linearGradient></defs>
 <rect class="card" x=".5" y=".5" width="494" height="209" rx="10" style="stroke:none"/><defs><clipPath id="hc"><rect width="495" height="210" rx="10"/></clipPath><radialGradient id="b1"><stop offset="0" style="stop-color:var(--title)" stop-opacity=".30"/><stop offset="1" style="stop-color:var(--title)" stop-opacity="0"/></radialGradient><radialGradient id="b2"><stop offset="0" style="stop-color:var(--accent)" stop-opacity=".26"/><stop offset="1" style="stop-color:var(--accent)" stop-opacity="0"/></radialGradient><pattern id="dots" width="44" height="44" patternUnits="userSpaceOnUse" style="font:11px monospace;fill:var(--grid)"><text x="2" y="9">.</text><text x="24" y="31">.</text><text x="26" y="9">+</text><text x="4" y="31">'</text></pattern></defs><g clip-path="url(#hc)"><rect width="495" height="210" fill="url(#dots)"/><g class="grade"><circle class="blob" cx="84" cy="32" r="210" fill="url(#b1)"/><circle class="blob2" cx="406" cy="200" r="210" fill="url(#b2)"/></g></g><rect class="card" x=".5" y=".5" width="494" height="209" rx="10" style="fill:none"/>
 <text class="title" x="25" y="33">Lines of Code · all repositories</text>
 <text class="big" x="25" y="82">+361.7K</text>
 <text class="lbl" x="25" y="102">lines added</text>
 <text class="lbl" x="300" y="66">Repositories</text><text class="val" x="470" y="66" text-anchor="end">17</text><text class="lbl" x="300" y="83">Commits</text><text class="val" x="470" y="83" text-anchor="end">526</text><text class="lbl" x="300" y="100">Since</text><text class="val" x="470" y="100" text-anchor="end">2025-09</text>
-<line class="grid" x1="25" y1="176" x2="470" y2="176"/>
-<path class="area" d="M25.0,175.8 L42.8,175.8 L60.6,175.8 L78.4,175.8 L96.2,175.8 L114.0,175.8 L131.8,175.8 L149.6,175.8 L167.4,175.8 L185.2,175.8 L203.0,175.8 L220.8,175.8 L238.6,175.8 L256.4,175.8 L274.2,175.8 L292.0,175.8 L309.8,175.8 L327.6,175.8 L345.4,172.2 L363.2,170.3 L381.0,170.1 L398.8,167.4 L416.6,164.3 L434.4,153.4 L452.2,128.0 L470.0,128.0 L470,176 L25,176 Z"/>
-<path class="spark" d="M25.0,175.8 L42.8,175.8 L60.6,175.8 L78.4,175.8 L96.2,175.8 L114.0,175.8 L131.8,175.8 L149.6,175.8 L167.4,175.8 L185.2,175.8 L203.0,175.8 L220.8,175.8 L238.6,175.8 L256.4,175.8 L274.2,175.8 L292.0,175.8 L309.8,175.8 L327.6,175.8 L345.4,172.2 L363.2,170.3 L381.0,170.1 L398.8,167.4 L416.6,164.3 L434.4,153.4 L452.2,128.0 L470.0,128.0"/>
-<circle class="dot" cx="470.0" cy="128.0" r="3.5"/>
-<text class="tiny" x="25" y="196">cumulative lines added · last 26 weeks · forks &amp; dependencies excluded</text>
+<text class="tiny" x="25" y="196">all-time · forks &amp; dependencies excluded</text>
 <text class="tiny" x="470" y="196" text-anchor="end">2026-12-07</text>
 </svg>
