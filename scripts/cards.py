@@ -623,33 +623,6 @@ def render_workflow(force: str | None = None) -> str:
     return _svg(w, h, body, "How I work: spec first, staged delivery, tests as gate, deploy over SSH with auto-rollback, observable", force)
 
 
-TILES = [
-    ("key", "Least privilege", "scoped, read-only tokens"),
-    ("pin", "Pinned CI", "actions locked to hashes"),
-    ("shield", "No secrets in code", "env and secret stores only"),
-    ("sigma", "Sums only", "only aggregates are public"),
-]
-
-
-def render_security(force: str | None = None) -> str:
-    w, h = 990, 150
-    tw, gap = 228, 12
-    tiles = []
-    for i, (ic, t, s_) in enumerate(TILES):
-        x = 24 + i * (tw + gap)
-        tiles.append(
-            f'<g class="leg" style="animation-delay:{0.2 + i * 0.15:.2f}s">'
-            f'<rect x="{x}" y="22" width="{tw}" height="106" rx="12" style="fill:var(--bg);fill-opacity:.72;stroke:var(--border)"/>'
-            f'<g class="grade"><circle class="pulse" cx="{x + 38}" cy="62" r="20" style="fill:var(--num);fill-opacity:.14;stroke:var(--num);stroke-opacity:.5;animation-delay:{i * .5:.1f}s"/></g>'
-            f'{_icon(ic, x + 26, 50, 24, "var(--num)")}'
-            f'<text class="val" x="{x + 70}" y="58" style="font-size:14px">{t}</text>'
-            f'<text class="tiny" x="{x + 70}" y="76">{s_}</text>'
-            f'<line class="grid" x1="{x + 18}" y1="98" x2="{x + tw - 18}" y2="98"/>'
-            f'<rect x="{x + 18}" y="104" width="{tw - 36}" height="3" rx="1.5" style="fill:var(--num);fill-opacity:.35"/></g>'
-        )
-    return _svg(w, h, "".join(tiles), "Security mindset: least privilege, pinned CI, no secrets in code, only sums published", force)
-
-
 def render_footer(force: str | None = None) -> str:
     w, h = 990, 96
     body = (
