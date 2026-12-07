@@ -1,15 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="990" height="205" viewBox="0 0 990 205" role="img" aria-label="Claude Code usage would cost about $2,414 at public API list prices">
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="205" viewBox="0 0 990 205" role="img" aria-label="Claude Code usage would cost about $2,427 at public API list prices">
 <title>Claude Code usage at API list prices</title>
 <style>
-:root {
-  --bg:#f6f8fa; --border:#d0d7de; --title:#3b6fd4; --num:#0f8f7f; --text:#57606a;
-  --muted:#8c959f; --accent:#8250df; --line:#3b6fd4; --grid:#d8dee4;
-}
+:root { --bg:#f8f4fb; --border:#e2d8ec; --title:#cf4f18; --num:#b0680c; --text:#46416b; --muted:#8a84a6; --accent:#c2457e; --line:#cf4f18; --grid:#ddd2ea; }
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg:#1a1b27; --border:#2a2d42; --title:#70a5fd; --num:#38bdae; --text:#a9b1d6;
-    --muted:#6b7394; --accent:#bf91f3; --line:#70a5fd; --grid:#2a2d42;
-  }
+  :root { --bg:#0c0b1d; --border:#2a2348; --title:#ff8a4c; --num:#ffc46b; --text:#c3c8ee; --muted:#7a7aa8; --accent:#e0609a; --line:#ff8a4c; --grid:#2c2750; }
 }
 
 text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
@@ -19,16 +13,11 @@ text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
 .lbl { font-size: 12px; fill: var(--text); }
 .val { font-size: 12px; font-weight: 600; fill: var(--text); }
 .tiny { font-size: 10px; fill: var(--muted); }
-.spark { fill: none; stroke: var(--line); stroke-width: 2; stroke-linejoin: round;
-         stroke-linecap: round; stroke-dasharray: 1000; stroke-dashoffset: 1000;
-         animation: draw 1.6s ease-out forwards; }
-.area { fill: url(#g); opacity: 0; animation: fade 1.2s ease-out .5s forwards; }
-.dot { fill: var(--accent); opacity: 0; animation: fade .4s ease-out 1.6s forwards; }
 .grid { stroke: var(--grid); stroke-width: 1; }
 .grade { animation: grade 20s ease-in-out infinite; }
 .blob { animation: drift 14s ease-in-out infinite alternate; }
 .blob2 { animation: drift 18s ease-in-out infinite alternate-reverse; }
-@keyframes grade { 0%, 100% { filter: hue-rotate(-40deg); } 50% { filter: hue-rotate(45deg); } }
+@keyframes grade { 0%, 100% { filter: hue-rotate(-28deg); } 50% { filter: hue-rotate(16deg); } }
 @keyframes drift { to { transform: translate(60px, 18px); } }
 .seg { transform-box: fill-box; transform-origin: 0 50%;
        animation: grow .9s cubic-bezier(.2,.8,.2,1) backwards; }
@@ -37,29 +26,20 @@ text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
 @keyframes sweep { from { transform: translateX(0); } to { transform: translateX(1100px); } }
 @keyframes grow { from { transform: scaleX(0); } }
 @keyframes rise { from { opacity: 0; transform: translateY(5px); } }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-@keyframes fade { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .spark { animation: none; stroke-dashoffset: 0; }
-  .area, .dot { animation: none; opacity: 1; }
   .seg, .leg, .shine, .grade, .blob, .blob2 { animation: none; }
 }
 </style>
-<rect class="card" x=".5" y=".5" width="989" height="204" rx="10" style="stroke:none"/><defs><clipPath id="hc"><rect width="990" height="205" rx="10"/></clipPath><radialGradient id="b1"><stop offset="0" style="stop-color:var(--title)" stop-opacity=".30"/><stop offset="1" style="stop-color:var(--title)" stop-opacity="0"/></radialGradient><radialGradient id="b2"><stop offset="0" style="stop-color:var(--accent)" stop-opacity=".26"/><stop offset="1" style="stop-color:var(--accent)" stop-opacity="0"/></radialGradient><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" style="fill:var(--grid)"/></pattern></defs><g clip-path="url(#hc)"><rect width="990" height="205" fill="url(#dots)"/><g class="grade"><circle class="blob" cx="168" cy="31" r="218" fill="url(#b1)"/><circle class="blob2" cx="812" cy="195" r="238" fill="url(#b2)"/></g></g><rect class="card" x=".5" y=".5" width="989" height="204" rx="10" style="fill:none"/>
+<rect class="card" x=".5" y=".5" width="989" height="204" rx="10" style="stroke:none"/><defs><clipPath id="hc"><rect width="990" height="205" rx="10"/></clipPath><radialGradient id="b1"><stop offset="0" style="stop-color:var(--title)" stop-opacity=".30"/><stop offset="1" style="stop-color:var(--title)" stop-opacity="0"/></radialGradient><radialGradient id="b2"><stop offset="0" style="stop-color:var(--accent)" stop-opacity=".26"/><stop offset="1" style="stop-color:var(--accent)" stop-opacity="0"/></radialGradient><pattern id="dots" width="44" height="44" patternUnits="userSpaceOnUse" style="font:11px monospace;fill:var(--grid)"><text x="2" y="9">.</text><text x="24" y="31">.</text><text x="26" y="9">+</text><text x="4" y="31">'</text></pattern></defs><g clip-path="url(#hc)"><rect width="990" height="205" fill="url(#dots)"/><g class="grade"><circle class="blob" cx="168" cy="31" r="218" fill="url(#b1)"/><circle class="blob2" cx="812" cy="195" r="238" fill="url(#b2)"/></g></g><rect class="card" x=".5" y=".5" width="989" height="204" rx="10" style="fill:none"/>
 <text class="title" x="30" y="36">Claude Code · API-equivalent cost</text>
-<text class="tiny" x="960" y="36" text-anchor="end">cost per day · last 30 days</text>
-<text class="big" x="30" y="86">$2,414</text>
+<text class="big" x="30" y="86">$2,427</text>
 <text class="lbl" x="174" y="86" style="font-size:15px">at public <tspan class="val" style="font-size:15px">API list prices</tspan></text>
 <defs>
 <clipPath id="bar"><rect x="30" y="112" width="930" height="14" rx="7"/></clipPath>
 <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--line)" stop-opacity=".28"/><stop offset="1" stop-color="var(--line)" stop-opacity="0"/></linearGradient>
 </defs>
-<path class="area" d="M600.0,91.9 L612.2,86.7 L624.5,88.1 L636.7,91.0 L649.0,88.7 L661.2,88.4 L673.4,86.1 L685.7,91.1 L697.9,87.1 L710.2,89.9 L722.4,90.8 L734.7,92.0 L746.9,92.0 L759.1,92.0 L771.4,89.7 L783.6,87.4 L795.9,90.0 L808.1,81.7 L820.3,89.1 L832.6,92.0 L844.8,92.0 L857.1,87.6 L869.3,89.2 L881.6,84.0 L893.8,86.6 L906.0,80.5 L918.3,58.0 L930.5,52.0 L942.8,53.9 L955.0,83.2 L955.0,92 L600,92 Z"/>
-<path class="spark" d="M600.0,91.9 L612.2,86.7 L624.5,88.1 L636.7,91.0 L649.0,88.7 L661.2,88.4 L673.4,86.1 L685.7,91.1 L697.9,87.1 L710.2,89.9 L722.4,90.8 L734.7,92.0 L746.9,92.0 L759.1,92.0 L771.4,89.7 L783.6,87.4 L795.9,90.0 L808.1,81.7 L820.3,89.1 L832.6,92.0 L844.8,92.0 L857.1,87.6 L869.3,89.2 L881.6,84.0 L893.8,86.6 L906.0,80.5 L918.3,58.0 L930.5,52.0 L942.8,53.9 L955.0,83.2"/>
-<circle class="dot" cx="955.0" cy="83.2" r="3.5"/>
-<g clip-path="url(#bar)"><rect class="seg" x="30.0" y="112" width="447.7" height="14" fill="#3b82f6" style="animation-delay:0.00s"/><rect class="seg" x="479.7" y="112" width="238.8" height="14" fill="#a371f7" style="animation-delay:0.12s"/><rect class="seg" x="720.5" y="112" width="22.3" height="14" fill="#2dd4bf" style="animation-delay:0.24s"/><rect class="seg" x="744.8" y="112" width="215.2" height="14" fill="#6e7681" style="animation-delay:0.36s"/><rect class="shine" x="-140" y="112" width="120" height="14"/></g>
-<g class="leg" style="animation-delay:0.50s"><circle cx="35.0" cy="153" r="5" fill="#3b82f6"/><text class="lbl" x="47.0" y="157">Opus</text><text class="val" x="47.0" y="176" style="font-size:15px">$1,170</text></g><g class="leg" style="animation-delay:0.60s"><circle cx="267.5" cy="153" r="5" fill="#a371f7"/><text class="lbl" x="279.5" y="157">Fable</text><text class="val" x="279.5" y="176" style="font-size:15px">$624</text></g><g class="leg" style="animation-delay:0.70s"><circle cx="500.0" cy="153" r="5" fill="#2dd4bf"/><text class="lbl" x="512.0" y="157">Sonnet</text><text class="val" x="512.0" y="176" style="font-size:15px">$58</text></g><g class="leg" style="animation-delay:0.80s"><circle cx="732.5" cy="153" r="5" fill="#6e7681"/><text class="lbl" x="744.5" y="157">Estimated</text><text class="val" x="744.5" y="176" style="font-size:15px">$562</text></g>
+<g clip-path="url(#bar)"><rect class="seg" x="30.0" y="112" width="450.4" height="14" fill="#3b82f6" style="animation-delay:0.00s"/><rect class="seg" x="482.4" y="112" width="237.5" height="14" fill="#a371f7" style="animation-delay:0.12s"/><rect class="seg" x="721.9" y="112" width="22.2" height="14" fill="#2dd4bf" style="animation-delay:0.24s"/><rect class="seg" x="746.1" y="112" width="213.9" height="14" fill="#6e7681" style="animation-delay:0.36s"/><rect class="shine" x="-140" y="112" width="120" height="14"/></g>
+<g class="leg" style="animation-delay:0.50s"><circle cx="35.0" cy="153" r="5" fill="#3b82f6"/><text class="lbl" x="47.0" y="157">Opus</text><text class="val" x="47.0" y="176" style="font-size:15px">$1,183</text></g><g class="leg" style="animation-delay:0.60s"><circle cx="267.5" cy="153" r="5" fill="#a371f7"/><text class="lbl" x="279.5" y="157">Fable</text><text class="val" x="279.5" y="176" style="font-size:15px">$624</text></g><g class="leg" style="animation-delay:0.70s"><circle cx="500.0" cy="153" r="5" fill="#2dd4bf"/><text class="lbl" x="512.0" y="157">Sonnet</text><text class="val" x="512.0" y="176" style="font-size:15px">$58</text></g><g class="leg" style="animation-delay:0.80s"><circle cx="732.5" cy="153" r="5" fill="#6e7681"/><text class="lbl" x="744.5" y="157">Estimated</text><text class="val" x="744.5" y="176" style="font-size:15px">$562</text></g>
 <text class="tiny" x="30" y="197">estimate · priced per model and token type, no discounts · "Estimated" = sessions without a recorded model, at the average rate</text>
 <text class="tiny" x="960" y="197" text-anchor="end">updated 2026-12-07</text>
 </svg>
