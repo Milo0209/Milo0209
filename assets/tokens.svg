@@ -35,6 +35,6 @@ text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
 <text class="big" x="25" y="88">6.04B</text>
 <text class="lbl" x="25" y="108">tokens processed in total</text>
 <text class="tiny" x="25" y="124">33.0M input + output · 6.01B cached</text>
-<text class="lbl" x="300" y="66">Output</text><text class="val" x="470" y="66" text-anchor="end">32.9M</text><text class="lbl" x="300" y="83">Input</text><text class="val" x="470" y="83" text-anchor="end">57.7K</text><text class="lbl" x="300" y="100">Cache read</text><text class="val" x="470" y="100" text-anchor="end">5.86B</text><text class="lbl" x="300" y="117">Cache write</text><text class="val" x="470" y="117" text-anchor="end">147.0M</text>
+<text class="lbl" x="300" y="66">Output</text><text class="val" x="470" y="66" text-anchor="end">33.0M</text><text class="lbl" x="300" y="83">Input</text><text class="val" x="470" y="83" text-anchor="end">57.8K</text><text class="lbl" x="300" y="100">Cache read</text><text class="val" x="470" y="100" text-anchor="end">5.86B</text><text class="lbl" x="300" y="117">Cache write</text><text class="val" x="470" y="117" text-anchor="end">147.4M</text>
 <text class="tiny" x="470" y="196" text-anchor="end">updated 2026-12-11</text>
 </svg>
