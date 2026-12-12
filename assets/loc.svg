@@ -36,5 +36,5 @@ text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
 <text class="lbl" x="25" y="102">lines added</text>
 <text class="lbl" x="300" y="66">Repositories</text><text class="val" x="470" y="66" text-anchor="end">18</text><text class="lbl" x="300" y="83">Commits</text><text class="val" x="470" y="83" text-anchor="end">677</text><text class="lbl" x="300" y="100">Since</text><text class="val" x="470" y="100" text-anchor="end">2025-09</text>
 <text class="tiny" x="25" y="196">all-time · forks &amp; dependencies excluded</text>
-<text class="tiny" x="470" y="196" text-anchor="end">2026-12-11</text>
+<text class="tiny" x="470" y="196" text-anchor="end">2026-12-12</text>
 </svg>
