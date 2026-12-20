@@ -16,6 +16,9 @@
   <a href="https://github.com/Milo0209/explainer-video-pipeline"><img src="assets/project-explainer-video-pipeline.svg" width="49%" alt="explainer-video-pipeline – self-running short-video studio" /></a>
   <a href="https://github.com/Milo0209/video-knowledge-pipeline"><img src="assets/project-video-knowledge-pipeline.svg" width="49%" alt="video-knowledge-pipeline – turns saved how-to clips into sourced, searchable notes" /></a>
 </p>
+<p align="center">
+  <img src="assets/project-multiplayer-stunt-game.svg" width="49%" alt="multiplayer-stunt-game – original multiplayer stunt game with a deterministic physics sim, built and playtested by AI agents" />
+</p>
 
 <p align="center"><img src="assets/sec-art.svg" width="100%" alt="After hours" /></p>
 <p align="center">

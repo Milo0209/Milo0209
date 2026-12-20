@@ -462,6 +462,7 @@ ICONS = {  # 24x24 line icons
     "pin": '<path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 14v7"/>',
     "shield": '<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
     "sigma": '<path d="M18 5H6l6 7-6 7h12"/>',
+    "gamepad": '<path d="M7 8h10a4 4 0 014 4v2a3 3 0 01-5.4 1.8L14.5 14h-5l-1.1 1.8A3 3 0 013 14v-2a4 4 0 014-4z"/><path d="M8 10.5v3M6.5 12h3"/><path d="M15.5 11.5h.01M17.5 12.5h.01"/>',
 }
 
 
@@ -567,6 +568,9 @@ PROJECTS = [
      "runs itself", "film"),
     ("video-knowledge-pipeline", "Turns saved how-to clips into sourced, searchable notes: frames, on-device "
      "speech-to-text, and ideas that resurface while I build.", ["on-device speech", "83 tests"], "in use", "notes"),
+    ("multiplayer-stunt-game", "Original multiplayer stunt game: deterministic physics, server-checked "
+     "replays, mobile-first UI, built and playtested by AI agents.", ["1220 tests", "deterministic sim"],
+     "playtest ready", "gamepad"),
 ]
 
 
