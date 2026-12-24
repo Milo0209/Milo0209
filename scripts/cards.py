@@ -472,9 +472,9 @@ def _icon(name: str, x: float, y: float, size: float, col: str = "var(--title)")
             f'stroke-width="{1.7:.2f}" stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</g>')
 
 
-def render_project_card(name: str, desc: str, tags: list[str], status: str, icon: str,
+def render_project_card(name: str, desc: str, tags: list[str], status: str, icon: str, skills: str,
                         force: str | None = None) -> str:
-    w, h = 320, 236
+    w, h = 320, 260
     lines = textwrap.wrap(desc, 38)[:4]
     desc_svg = "".join(
         f'<text class="lbl leg" x="24" y="{128 + i * 18}" style="animation-delay:{0.5 + i * 0.1:.2f}s">{ln}</text>'
@@ -484,9 +484,9 @@ def render_project_card(name: str, desc: str, tags: list[str], status: str, icon
     for i, t in enumerate(tags):
         tw = int(len(t) * 6.3 + 22)
         tag_svg.append(
-            f'<g class="leg" style="animation-delay:{0.9 + i * 0.1:.2f}s"><rect x="{tx}" y="200" width="{tw}" height="22" rx="11" '
+            f'<g class="leg" style="animation-delay:{0.9 + i * 0.1:.2f}s"><rect x="{tx}" y="224" width="{tw}" height="22" rx="11" '
             f'style="fill:var(--title);fill-opacity:.12;stroke:var(--title);stroke-opacity:.45"/>'
-            f'<text class="tiny" x="{tx + tw / 2:.0f}" y="215" text-anchor="middle" style="fill:var(--text);font-size:10.5px">{t}</text></g>'
+            f'<text class="tiny" x="{tx + tw / 2:.0f}" y="239" text-anchor="middle" style="fill:var(--text);font-size:10.5px">{t}</text></g>'
         )
         tx += tw + 8
     sw = int(len(status) * 6.4 + 24)
@@ -497,11 +497,11 @@ def render_project_card(name: str, desc: str, tags: list[str], status: str, icon
         f'<circle class="ping" cx="{w - 24 - sw + 12}" cy="41" r="3" style="fill:var(--num)"/><circle cx="{w - 24 - sw + 12}" cy="41" r="3" style="fill:var(--num)"/>'
         f'<text class="tiny" x="{w - 24 - sw + 21}" y="45" style="fill:var(--text);font-size:10.5px">{status}</text>'
         f'<text class="leg" x="24" y="104" style="{MONO}font-size:17px;font-weight:700;fill:var(--title);animation-delay:.3s">{name}</text>'
-        f'{desc_svg}{"".join(tag_svg)}'
+        f'{desc_svg}<text class="tiny leg" x="24" y="208" style="fill:var(--title);font-size:11px;animation-delay:.85s">{skills}</text>{"".join(tag_svg)}'
         f'<g clip-path="url(#cb)"><rect class="sweep" x="0" y="{h - 3}" width="200" height="3" fill="url(#beam)"/></g>'
         f'<defs><clipPath id="cb"><rect x="0" y="{h - 4}" width="{w}" height="4"/></clipPath></defs>'
     )
-    return _svg(w, h, body, f"Project {name}: {desc}", force)
+    return _svg(w, h, body, f"Project {name}: {desc} Skills: {skills}", force)
 
 
 STEPS = [
@@ -560,17 +560,20 @@ def render_linkedin(force: str | None = None) -> str:
 
 PROJECTS = [
     ("signal-scanner", "24/7 scanner that scores live market data from 0 to 100 and alerts in real time. "
-     "Strategy variants compete in paper trading.", ["24/7", "scoring", "paper trading"], "paper mode", "chart"),
+     "Strategy variants compete in paper trading.", ["24/7", "scoring", "paper trading"], "paper mode", "chart",
+     "API integration · state handling · error recovery"),
     ("strategy-research-lab", "Cost-aware idea finder: 100 competing strategy variants, a dashboard and a "
-     "strict paper-first release gate.", ["748 tests", "100 variants"], "in development", "flask"),
+     "strict paper-first release gate.", ["748 tests", "100 variants"], "in development", "flask",
+     "statistical validation · API integration"),
     ("explainer-video-pipeline", "Self-running studio for short vertical videos: writes, renders, checks, "
      "schedules and posts on its own, then learns its best posting time.", ["zero cloud cost", "24/7 autopilot"],
-     "runs itself", "film"),
+     "runs itself", "film", "API integration · scheduling · safe retries"),
     ("video-knowledge-pipeline", "Turns saved how-to clips into sourced, searchable notes: frames, on-device "
-     "speech-to-text, and ideas that resurface while I build.", ["on-device speech", "83 tests"], "in use", "notes"),
+     "speech-to-text, and ideas that resurface while I build.", ["on-device speech", "83 tests"], "in use", "notes",
+     "job queue · crash recovery · API integration"),
     ("multiplayer-stunt-game", "Original multiplayer stunt game: deterministic physics, server-checked "
      "replays, mobile-first UI, built and playtested by AI agents.", ["1220 tests", "deterministic sim"],
-     "playtest ready", "gamepad"),
+     "playtest ready", "gamepad", "state sync · session locking · data saving"),
 ]
 
 

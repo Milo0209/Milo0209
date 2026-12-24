@@ -18,8 +18,8 @@ out = {
     "workflow.svg": cards.render_workflow(),
     "footer.svg": cards.render_footer(),
 }
-for name, desc, tags, status, icon in cards.PROJECTS:
-    out[f"project-{name}.svg"] = cards.render_project_card(name, desc, tags, status, icon)
+for name, desc, tags, status, icon, skills in cards.PROJECTS:
+    out[f"project-{name}.svg"] = cards.render_project_card(name, desc, tags, status, icon, skills)
 for fn, svg in out.items():
     atomic_write(A / fn, svg)
 print(f"built {len(out)} static assets")

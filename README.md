@@ -9,15 +9,15 @@
 <p align="center"><img src="assets/sec-featured.svg" width="100%" alt="Featured projects" /></p>
 
 <p align="center">
-  <a href="https://github.com/Milo0209/signal-scanner"><img src="assets/project-signal-scanner.svg" width="49%" alt="signal-scanner – 24/7 scanner that scores live market data, paper trading" /></a>
-  <a href="https://github.com/Milo0209/strategy-research-lab"><img src="assets/project-strategy-research-lab.svg" width="49%" alt="strategy-research-lab – cost-aware idea finder with 100 strategy variants" /></a>
+  <a href="https://github.com/Milo0209/signal-scanner"><img src="assets/project-signal-scanner.svg" width="49%" alt="signal-scanner – 24/7 scanner that scores live market data, paper trading. Skills: API integration, state handling, error recovery" /></a>
+  <a href="https://github.com/Milo0209/strategy-research-lab"><img src="assets/project-strategy-research-lab.svg" width="49%" alt="strategy-research-lab – cost-aware idea finder with 100 strategy variants. Skills: statistical validation, API integration" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/Milo0209/explainer-video-pipeline"><img src="assets/project-explainer-video-pipeline.svg" width="49%" alt="explainer-video-pipeline – self-running short-video studio" /></a>
-  <a href="https://github.com/Milo0209/video-knowledge-pipeline"><img src="assets/project-video-knowledge-pipeline.svg" width="49%" alt="video-knowledge-pipeline – turns saved how-to clips into sourced, searchable notes" /></a>
+  <a href="https://github.com/Milo0209/explainer-video-pipeline"><img src="assets/project-explainer-video-pipeline.svg" width="49%" alt="explainer-video-pipeline – self-running short-video studio. Skills: API integration, scheduling, safe retries" /></a>
+  <a href="https://github.com/Milo0209/video-knowledge-pipeline"><img src="assets/project-video-knowledge-pipeline.svg" width="49%" alt="video-knowledge-pipeline – turns saved how-to clips into sourced, searchable notes. Skills: job queue, crash recovery, API integration" /></a>
 </p>
 <p align="center">
-  <img src="assets/project-multiplayer-stunt-game.svg" width="49%" alt="multiplayer-stunt-game – original multiplayer stunt game with a deterministic physics sim, built and playtested by AI agents" />
+  <img src="assets/project-multiplayer-stunt-game.svg" width="49%" alt="multiplayer-stunt-game – original multiplayer stunt game with a deterministic physics sim, built and playtested by AI agents. Skills: state sync, session locking, data saving" />
 </p>
 
 <p align="center"><img src="assets/sec-art.svg" width="100%" alt="After hours" /></p>
