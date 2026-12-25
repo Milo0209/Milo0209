@@ -513,11 +513,12 @@ STEPS = [
 ]
 
 
-def render_workflow(force: str | None = None) -> str:
+def render_workflow(force: str | None = None, steps: list | None = None, label: str = "How I work: spec first, staged delivery, tests as gate, deploy over SSH with auto-rollback, observable") -> str:
     w, h, y = 990, 150, 58
     xs = [100 + i * 197.5 for i in range(5)]
+    small = ' style="font-size:12px"' if steps else ""
     nodes = []
-    for i, (t, s_) in enumerate(STEPS):
+    for i, (t, s_) in enumerate(steps or STEPS):
         x = xs[i]
         nodes.append(
             f'<g class="leg" style="animation-delay:{0.2 + i * 0.15:.2f}s">'
@@ -525,7 +526,7 @@ def render_workflow(force: str | None = None) -> str:
             f'<circle cx="{x}" cy="{y}" r="15" style="fill:var(--bg);stroke:var(--title);stroke-width:1.6"/>'
             f'<text x="{x}" y="{y + 5}" text-anchor="middle" style="{MONO}font-size:13px;font-weight:700;fill:var(--num)">{i + 1}</text>'
             f'<text class="val" x="{x}" y="{y + 44}" text-anchor="middle" style="font-size:14px">{t}</text>'
-            f'<text class="tiny" x="{x}" y="{y + 62}" text-anchor="middle">{s_}</text></g>'
+            f'<text class="tiny" x="{x}" y="{y + 62}" text-anchor="middle"{small}>{s_}</text></g>'
         )
     body = (
         f'<line class="flow" x1="{xs[0]}" y1="{y}" x2="{xs[-1]}" y2="{y}" style="stroke:var(--muted);stroke-width:2;stroke-linecap:round;opacity:.6"/>'
@@ -533,7 +534,7 @@ def render_workflow(force: str | None = None) -> str:
         f'<circle class="travel" cx="{xs[0]}" cy="{y}" r="11" style="fill:var(--num);fill-opacity:.25"/></g>'
         + "".join(nodes)
     )
-    return _svg(w, h, body, "How I work: spec first, staged delivery, tests as gate, deploy over SSH with auto-rollback, observable", force)
+    return _svg(w, h, body, label, force)
 
 
 def render_footer(force: str | None = None) -> str:
@@ -628,3 +629,96 @@ def render_refresh_card(loc: dict | None, tok: dict | None, force: str | None = 
         + "".join(out)
     )
     return _svg(RW, RH, body, "Refresh status: when the live stats were last updated and when the next update is due", force)
+
+
+# --- the big featured project: title banner, three pillars, improvement loop ---------------------------------------
+BIG = {
+    "name": "living-systems-map",
+    "title": ("One living world", "for everything I run"),
+    "pitch": ("A 3D map of all my projects and services, a home lab with local AI",
+              "behind it, and a loop that finds gaps in my tests and closes them."),
+    "pills": ["live since Dec 2026", "read-only", "969 automated tests", "local AI"],
+}
+PILLARS = [
+    ("map", "See it all", ["Every area is an island, every", "system a building. Problems light", "up where they happen."],
+     "Python · React · Three.js"),
+    ("server", "Run it at home", ["A Mac mini home server runs open", "language models. The family chat", "works without any cloud AI."],
+     "local LLMs · SSH · least privilege"),
+    ("loop", "Let tests improve", ["A loop looks for gaps in my tests.", "A local AI closes them, offline,", "and has to prove every result."],
+     "AI agents · mutation testing"),
+]
+LOOP = [
+    ("Plant mistakes", "one at a time, in a copy"),
+    ("Find the gap", "which one did its tests miss?"),
+    ("Local AI writes", "a new test, without internet"),
+    ("Prove it", "it must catch a planted mistake"),
+    ("Merge or ask", "real code waits for my yes"),
+]
+ICONS |= {
+    "map": '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+    "server": '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/>',
+    "loop": '<path d="M20 11a8 8 0 00-14.5-3.5L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0014.5 3.5L20 15"/><path d="M20 20v-5h-5"/>',
+}
+
+
+def _cube(x: float, y: float, z: float, col: str) -> str:
+    """One isometric block; x to the right-front, y to the left-front, z up."""
+    s = 15
+    cx, cy = (x - y) * s, (x + y) * s * 0.5 - z * s
+    top = f"M{cx} {cy - s}l{s} {s / 2}l{-s} {s / 2}l{-s} {-s / 2}z"
+    left = f"M{cx - s} {cy - s / 2}l{s} {s / 2}v{s}l{-s} {-s / 2}z"
+    right = f"M{cx + s} {cy - s / 2}l{-s} {s / 2}v{s}l{s} {-s / 2}z"
+    return "".join(f'<path d="{d}" style="fill:var({col})"/><path d="{d}" fill="#000" fill-opacity="{o}"/>'
+                   for d, o in ((top, 0), (left, .28), (right, .5)))
+
+
+def _island() -> str:
+    """A small block island with a tower; painted back to front."""
+    blocks = [(x, y, 0, "--muted") for x in range(5) for y in range(5) if (x, y) not in {(0, 0), (4, 4), (0, 4), (4, 0)}]
+    blocks += [(1, 1, 1, "--accent"), (2, 1, 1, "--accent"), (1, 2, 1, "--accent"), (3, 1, 1, "--title"), (1, 3, 1, "--title")]
+    blocks += [(2, 2, z, "--title") for z in (1, 2, 3)] + [(2, 2, 4, "--num")]
+    blocks.sort(key=lambda b: (b[0] + b[1], b[2]))
+    return "".join(_cube(*b) for b in blocks)
+
+
+def render_big_card(force: str | None = None) -> str:
+    w, h = 990, 268
+    px, pills = 42, []
+    for i, t in enumerate(BIG["pills"]):
+        pw = int(len(t) * 6.9 + 30)
+        pills.append(f'<g class="leg" style="animation-delay:{.9 + i * .12:.2f}s"><rect x="{px}" y="216" width="{pw}" height="28" rx="14" '
+                     'style="fill:var(--title);fill-opacity:.12;stroke:var(--title);stroke-opacity:.5"/>'
+                     f'<text class="val" x="{px + pw / 2:.0f}" y="234.5" text-anchor="middle" style="font-size:12.5px">{t}</text></g>')
+        px += pw + 10
+    body = (
+        '<style>.bob { animation: bob 6s ease-in-out infinite; } @keyframes bob { 50% { transform: translateY(-9px); } }'
+        '@media (prefers-reduced-motion: reduce) { .bob { animation: none; } }</style>'
+        f'<text class="leg" x="42" y="46" style="{MONO}font-size:14px;font-weight:700;fill:var(--accent);animation-delay:.1s">{BIG["name"]}</text>'
+        f'<text class="h2 leg" x="40" y="96" style="font-size:44px;letter-spacing:-1.2px;animation-delay:.2s">{BIG["title"][0]}</text>'
+        f'<text class="h2 leg" x="40" y="143" style="font-size:44px;letter-spacing:-1.2px;animation-delay:.35s">{BIG["title"][1]}</text>'
+        + "".join(f'<text class="lbl leg" x="42" y="{175 + i * 21}" style="font-size:15.5px;animation-delay:{.55 + i * .1:.2f}s">{ln}</text>'
+                  for i, ln in enumerate(BIG["pitch"]))
+        + "".join(pills)
+        + '<g transform="translate(820 126) scale(1.25)">'
+        '<ellipse class="pulse" cx="0" cy="62" rx="104" ry="36" style="fill:var(--title);fill-opacity:.10"/>'
+        f'<g class="bob"><circle class="ping" cx="0" cy="-37" r="12" style="fill:var(--num);fill-opacity:.5"/>{_island()}</g></g>'
+        f'<g clip-path="url(#cb)"><rect class="sweep" x="0" y="{h - 3}" width="300" height="3" fill="url(#beam)"/></g>'
+        f'<defs><clipPath id="cb"><rect x="0" y="{h - 4}" width="{w}" height="4"/></clipPath></defs>'
+    )
+    return _svg(w, h, body, f'Featured project {BIG["name"]}: {" ".join(BIG["title"])}. {" ".join(BIG["pitch"])}', force, rx=12)
+
+
+def render_pillars(force: str | None = None) -> str:
+    w, h, cw = 990, 226, 330
+    cols = []
+    for i, (icon, head, lines, tech) in enumerate(PILLARS):
+        x, d = 34 + i * cw, .2 + i * .2
+        cols.append(
+            (f'<line class="flow" x1="{i * cw}" y1="30" x2="{i * cw}" y2="{h - 30}" style="stroke:var(--muted);stroke-width:2;stroke-linecap:round;opacity:.5"/>' if i else "")
+            + f'<g class="leg" style="animation-delay:{d:.2f}s"><g class="grade"><rect class="pulse" x="{x}" y="28" width="44" height="44" rx="12" '
+            f'style="fill:var(--title);fill-opacity:.14;stroke:var(--title);stroke-opacity:.5;animation-delay:{i}s"/></g>{_icon(icon, x + 10, 38, 24)}'
+            f'<text class="h2" x="{x + 58}" y="58" style="font-size:22px">{head}</text>'
+            + "".join(f'<text class="lbl" x="{x}" y="{104 + j * 22}" style="font-size:15px">{ln}</text>' for j, ln in enumerate(lines))
+            + f'<text class="tiny" x="{x}" y="190" style="{MONO}font-size:12px;fill:var(--title)">{tech}</text></g>'
+        )
+    return _svg(w, h, "".join(cols), "; ".join(f"{p[1]}: {' '.join(p[2])}" for p in PILLARS), force, rx=12)
