@@ -20,7 +20,7 @@
 
 **Why I built it.** Next to my degree I run bots, a game, video tools and a home lab. I wanted one place that shows what runs, what broke and what is due next, without opening ten windows.
 
-**The home lab.** A Mac mini at home, set up together with my father, runs open language models with 26 and 30 billion parameters. They power my family's own AI chat page, without any cloud AI. The same machine hosts my bots, and at night a coding model works through small tasks. My access is a normal user account without admin rights.
+**The home lab.** A Mac mini at home runs open language models with 26 and 30 billion parameters. They power my family's own AI chat page, without any cloud AI. The same machine hosts my bots, and at night a coding model works through small tasks. My access is a normal user account without admin rights.
 
 **Private by design.** The map can only read, it runs only on my own machine, and remote commands come from a fixed list. A filter removes keys, IP addresses and the names of my own machines before text reaches the screen.
 
