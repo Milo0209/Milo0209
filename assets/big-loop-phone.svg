@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="522" viewBox="0 0 480 522" role="img" aria-label="How my tests improve themselves: This is mutation testing: small mistakes are planted in a copy of the code. Where the tests miss one, a local AI writes a new test, and it only counts if it catches a planted mistake. It runs on my multiplayer game, which has over 2,800 tests."><title>How my tests improve themselves: This is mutation testing: small mistakes are planted in a copy of the code. Where the tests miss one, a local AI writes a new test, and it only counts if it catches a planted mistake. It runs on my multiplayer game, which has over 2,800 tests.</title><style>
+:root { --bg:#f8f4fb; --border:#e2d8ec; --title:#cf4f18; --num:#b0680c; --text:#46416b; --muted:#8a84a6; --accent:#c2457e; --line:#cf4f18; --grid:#ddd2ea; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#0c0b1d; --border:#2a2348; --title:#ff8a4c; --num:#ffc46b; --text:#c3c8ee; --muted:#7a7aa8; --accent:#e0609a; --line:#ff8a4c; --grid:#2c2750; }
+}
+
+text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+.card { fill: var(--bg); stroke: var(--border); stroke-width: 1; }
+.title { font-size: 15px; font-weight: 600; fill: var(--title); }
+.big { font-size: 36px; font-weight: 700; fill: var(--num); }
+.lbl { font-size: 12px; fill: var(--text); }
+.val { font-size: 12px; font-weight: 600; fill: var(--text); }
+.tiny { font-size: 10px; fill: var(--muted); }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.grade { animation: grade 20s ease-in-out infinite; }
+.blob { animation: drift 14s ease-in-out infinite alternate; }
+.blob2 { animation: drift 18s ease-in-out infinite alternate-reverse; }
+@keyframes grade { 0%, 100% { filter: hue-rotate(-28deg); } 50% { filter: hue-rotate(16deg); } }
+@keyframes drift { to { transform: translate(60px, 18px); } }
+.seg { transform-box: fill-box; transform-origin: 0 50%;
+       animation: grow .9s cubic-bezier(.2,.8,.2,1) backwards; }
+.leg { animation: rise .6s ease-out backwards; }
+.shine { fill: url(#sh); transform-box: fill-box; animation: sweep 1.5s ease-in-out 1.5s backwards; }
+@keyframes sweep { from { transform: translateX(0); } to { transform: translateX(1100px); } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(5px); } }
+@media (prefers-reduced-motion: reduce) {
+  .seg, .leg, .shine, .grade, .blob, .blob2 { animation: none; }
+}
+</style><style>
+.h2 { font-size: 26px; font-weight: 800; letter-spacing: -.5px; fill: url(#tg); }
+.sweep { animation: sweepx 4.5s ease-in-out infinite; }
+@keyframes sweepx { from { transform: translateX(-300px); } to { transform: translateX(1100px); } }
+.flow { stroke-dasharray: 3 9; animation: flow 1.4s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+.travel { animation: travel 7s ease-in-out infinite; }
+@keyframes travel { from { transform: translateX(0); } to { transform: translateX(790px); } }
+.ping { transform-box: fill-box; transform-origin: center; animation: ping 3.2s ease-out infinite backwards; }
+@keyframes ping { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(2.2); opacity: 0; } }
+.pulse { transform-box: fill-box; transform-origin: center; animation: pulse 3s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .sweep, .flow, .travel, .ping, .pulse { animation: none; } }
+</style>
+<defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--title)"/><stop offset="1" style="stop-color:var(--num)"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--num)" stop-opacity="0"/><stop offset=".5" style="stop-color:var(--num)" stop-opacity="1"/><stop offset="1" style="stop-color:var(--num)" stop-opacity="0"/></linearGradient></defs><rect class="card" x=".5" y=".5" width="479" height="521" rx="12" style="stroke:none"/><defs><clipPath id="hc"><rect width="480" height="522" rx="12"/></clipPath><radialGradient id="b1"><stop offset="0" style="stop-color:var(--title)" stop-opacity=".30"/><stop offset="1" style="stop-color:var(--title)" stop-opacity="0"/></radialGradient><radialGradient id="b2"><stop offset="0" style="stop-color:var(--accent)" stop-opacity=".26"/><stop offset="1" style="stop-color:var(--accent)" stop-opacity="0"/></radialGradient><pattern id="dots" width="44" height="44" patternUnits="userSpaceOnUse" style="font:11px monospace;fill:var(--grid)"><text x="2" y="9">.</text><text x="24" y="31">.</text><text x="26" y="9">+</text><text x="4" y="31">'</text></pattern></defs><g clip-path="url(#hc)"><rect width="480" height="522" fill="url(#dots)"/><g class="grade"><circle class="blob" cx="82" cy="78" r="522" fill="url(#b1)"/><circle class="blob2" cx="394" cy="496" r="522" fill="url(#b2)"/></g></g><rect class="card" x=".5" y=".5" width="479" height="521" rx="12" style="fill:none"/><g class="grade"><rect class="pulse" x="34" y="26" width="38" height="38" rx="11" style="fill:var(--title);fill-opacity:.14;stroke:var(--title);stroke-opacity:.5"/></g><g transform="translate(42 34) scale(0.917)" fill="none" stroke="var(--title)" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 00-14.5-3.5L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0014.5 3.5L20 15"/><path d="M20 20v-5h-5"/></g><text class="h2" x="86" y="53" style="font-size:22px">How my tests improve themselves</text><text class="lbl" x="34" y="92" style="font-size:17px">This is mutation testing: small mistakes are</text><text class="lbl" x="34" y="117" style="font-size:17px">planted in a copy of the code. Where the tests</text><text class="lbl" x="34" y="141" style="font-size:17px">miss one, a local AI writes a new test, and it</text><text class="lbl" x="34" y="166" style="font-size:17px">only counts if it catches a planted mistake. It</text><text class="lbl" x="34" y="191" style="font-size:17px">runs on my multiplayer game, which has over</text><text class="lbl" x="34" y="215" style="font-size:17px">2,800 tests.</text><line class="flow" x1="52" y1="254" x2="52" y2="486" style="stroke:var(--muted);stroke-width:2;stroke-linecap:round;opacity:.6"/><circle cx="52" cy="254" r="17" style="fill:var(--bg);stroke:var(--title);stroke-width:1.6"/><text x="52" y="259" text-anchor="middle" style="font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;font-size:15px;font-weight:700;fill:var(--num)">1</text><text class="val" x="86" y="251" style="font-size:17px">Plant mistakes</text><text class="tiny" x="86" y="271" style="font-size:15px">one at a time, in a copy</text><circle cx="52" cy="312" r="17" style="fill:var(--bg);stroke:var(--title);stroke-width:1.6"/><text x="52" y="317" text-anchor="middle" style="font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;font-size:15px;font-weight:700;fill:var(--num)">2</text><text class="val" x="86" y="309" style="font-size:17px">Find the gap</text><text class="tiny" x="86" y="329" style="font-size:15px">which one did its tests miss?</text><circle cx="52" cy="370" r="17" style="fill:var(--bg);stroke:var(--title);stroke-width:1.6"/><text x="52" y="375" text-anchor="middle" style="font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;font-size:15px;font-weight:700;fill:var(--num)">3</text><text class="val" x="86" y="367" style="font-size:17px">Local AI writes</text><text class="tiny" x="86" y="387" style="font-size:15px">a new test, without internet</text><circle cx="52" cy="428" r="17" style="fill:var(--bg);stroke:var(--title);stroke-width:1.6"/><text x="52" y="433" text-anchor="middle" style="font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;font-size:15px;font-weight:700;fill:var(--num)">4</text><text class="val" x="86" y="425" style="font-size:17px">Prove it</text><text class="tiny" x="86" y="445" style="font-size:15px">it must catch a planted mistake</text><circle cx="52" cy="486" r="17" style="fill:var(--bg);stroke:var(--title);stroke-width:1.6"/><text x="52" y="491" text-anchor="middle" style="font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;font-size:15px;font-weight:700;fill:var(--num)">5</text><text class="val" x="86" y="483" style="font-size:17px">Merge or ask</text><text class="tiny" x="86" y="503" style="font-size:15px">a proven test goes in by itself</text></svg>

@@ -472,36 +472,16 @@ def _icon(name: str, x: float, y: float, size: float, col: str = "var(--title)")
             f'stroke-width="{1.7:.2f}" stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</g>')
 
 
-def render_project_card(name: str, desc: str, tags: list[str], status: str, icon: str, skills: str,
-                        force: str | None = None) -> str:
-    w, h = 320, 260
-    lines = textwrap.wrap(desc, 38)[:4]
-    desc_svg = "".join(
-        f'<text class="lbl leg" x="24" y="{128 + i * 18}" style="animation-delay:{0.5 + i * 0.1:.2f}s">{ln}</text>'
-        for i, ln in enumerate(lines)
-    )
-    tx, tag_svg = 24, []
-    for i, t in enumerate(tags):
-        tw = int(len(t) * 6.3 + 22)
-        tag_svg.append(
-            f'<g class="leg" style="animation-delay:{0.9 + i * 0.1:.2f}s"><rect x="{tx}" y="224" width="{tw}" height="22" rx="11" '
-            f'style="fill:var(--title);fill-opacity:.12;stroke:var(--title);stroke-opacity:.45"/>'
-            f'<text class="tiny" x="{tx + tw / 2:.0f}" y="239" text-anchor="middle" style="fill:var(--text);font-size:10.5px">{t}</text></g>'
-        )
-        tx += tw + 8
-    sw = int(len(status) * 6.4 + 24)
+def render_chip(name: str, what: str, icon: str, skills: str, force: str | None = None) -> str:
+    """A small project chip; fixed height in the README, so chips wrap on a phone."""
+    w, h = int(max(len(name) * 7.6, len(what) * 6) + 62), 46
     body = (
-        f'<g class="grade"><rect class="pulse" x="24" y="24" width="48" height="48" rx="13" style="fill:var(--title);fill-opacity:.14;stroke:var(--title);stroke-opacity:.5"/></g>'
-        f'{_icon(icon, 36, 36, 24)}'
-        f'<rect x="{w - 24 - sw}" y="30" width="{sw}" height="22" rx="11" style="fill:var(--num);fill-opacity:.14;stroke:var(--num);stroke-opacity:.5"/>'
-        f'<circle class="ping" cx="{w - 24 - sw + 12}" cy="41" r="3" style="fill:var(--num)"/><circle cx="{w - 24 - sw + 12}" cy="41" r="3" style="fill:var(--num)"/>'
-        f'<text class="tiny" x="{w - 24 - sw + 21}" y="45" style="fill:var(--text);font-size:10.5px">{status}</text>'
-        f'<text class="leg" x="24" y="104" style="{MONO}font-size:17px;font-weight:700;fill:var(--title);animation-delay:.3s">{name}</text>'
-        f'{desc_svg}<text class="tiny leg" x="24" y="208" style="fill:var(--title);font-size:11px;animation-delay:.85s">{skills}</text>{"".join(tag_svg)}'
-        f'<g clip-path="url(#cb)"><rect class="sweep" x="0" y="{h - 3}" width="200" height="3" fill="url(#beam)"/></g>'
-        f'<defs><clipPath id="cb"><rect x="0" y="{h - 4}" width="{w}" height="4"/></clipPath></defs>'
+        '<rect x=".5" y=".5" width="{}" height="45" rx="12" style="fill:var(--title);fill-opacity:.07;stroke:var(--title);stroke-opacity:.4"/>'.format(w - 1)
+        + _icon(icon, 14, 13, 20)
+        + f'<text x="46" y="20" style="{MONO}font-size:12.5px;font-weight:700;fill:var(--title)">{name}</text>'
+        f'<text class="tiny" x="46" y="35" style="font-size:11.5px;fill:var(--text)">{what}</text>'
     )
-    return _svg(w, h, body, f"Project {name}: {desc} Skills: {skills}", force)
+    return _svg(w, h, body, f"{name}: {what}. Skills: {skills}", force, rx=12)
 
 
 STEPS = [
@@ -514,7 +494,7 @@ STEPS = [
 
 
 def render_workflow(force: str | None = None, steps: list | None = None, label: str = "How I work: spec first, staged delivery, tests as gate, deploy over SSH with auto-rollback, observable") -> str:
-    w, h, y = 990, 150, 58
+    w, h, y = 990, 238 if steps else 150, 146 if steps else 58
     xs = [100 + i * 197.5 for i in range(5)]
     small = ' style="font-size:12px"' if steps else ""
     nodes = []
@@ -534,7 +514,48 @@ def render_workflow(force: str | None = None, steps: list | None = None, label: 
         f'<circle class="travel" cx="{xs[0]}" cy="{y}" r="11" style="fill:var(--num);fill-opacity:.25"/></g>'
         + "".join(nodes)
     )
+    if steps:
+        body += _head("loop", LOOP_TITLE, 34, 22) + _lines(LOOP_TEXT, 34, 82, 126)
     return _svg(w, h, body, label, force)
+
+
+def _head(icon: str, text: str, x: float, y: float) -> str:
+    return (f'<g class="grade"><rect class="pulse" x="{x}" y="{y}" width="38" height="38" rx="11" style="fill:var(--title);fill-opacity:.14;'
+            f'stroke:var(--title);stroke-opacity:.5"/></g>{_icon(icon, x + 8, y + 8, 22)}<text class="h2" x="{x + 52}" y="{y + 27}" style="font-size:22px">{text}</text>')
+
+
+def _lines(text: str, x: float, y: float, chars: int, size: float = 15) -> str:
+    return "".join(f'<text class="lbl" x="{x}" y="{y + i * size * 1.45:.0f}" style="font-size:{size}px">{ln}</text>'
+                   for i, ln in enumerate(textwrap.wrap(text, chars)))
+
+
+def render_story(items: list, phone: bool = False, force: str | None = None) -> str:
+    """Icon, heading and a short text per item: two columns, on a phone one column with larger letters."""
+    w, cols, chars, size = (480, 1, 48, 17) if phone else (990, 2, 58, 15)
+    parts, y = [], 26
+    for r in range(0, len(items), cols):
+        row = items[r:r + cols]
+        for c, (icon, head, text) in enumerate(row):
+            parts.append(f'<g class="leg" style="animation-delay:{.2 + (r + c) * .15:.2f}s">'
+                         + _head(icon, head, 34 + c * 495, y) + _lines(text, 34 + c * 495, y + 66, chars, size) + "</g>")
+        y += 66 + max(len(textwrap.wrap(i[2], chars)) for i in row) * size * 1.45 + 18
+        if r + cols < len(items):
+            parts.append(f'<line class="flow" x1="34" y1="{y - 12:.0f}" x2="{w - 34}" y2="{y - 12:.0f}" style="stroke:var(--muted);stroke-width:2;stroke-linecap:round;opacity:.4"/>')
+            y += 12
+    return _svg(w, round(y), "".join(parts), " ".join(f"{i[1]}: {i[2]}" for i in items), force, rx=12)
+
+
+def render_loop_phone(force: str | None = None) -> str:
+    n = len(textwrap.wrap(LOOP_TEXT, 48))
+    top = 92 + n * 17 * 1.45 + 14
+    steps = "".join(
+        f'<circle cx="52" cy="{top + i * 58:.0f}" r="17" style="fill:var(--bg);stroke:var(--title);stroke-width:1.6"/>'
+        f'<text x="52" y="{top + i * 58 + 5:.0f}" text-anchor="middle" style="{MONO}font-size:15px;font-weight:700;fill:var(--num)">{i + 1}</text>'
+        f'<text class="val" x="86" y="{top + i * 58 - 3:.0f}" style="font-size:17px">{a}</text>'
+        f'<text class="tiny" x="86" y="{top + i * 58 + 17:.0f}" style="font-size:15px">{b}</text>' for i, (a, b) in enumerate(LOOP))
+    body = (_head("loop", LOOP_TITLE, 34, 26) + _lines(LOOP_TEXT, 34, 92, 48, 17)
+            + f'<line class="flow" x1="52" y1="{top:.0f}" x2="52" y2="{top + 232:.0f}" style="stroke:var(--muted);stroke-width:2;stroke-linecap:round;opacity:.6"/>' + steps)
+    return _svg(480, round(top + 268), body, f"{LOOP_TITLE}: {LOOP_TEXT}", force, rx=12)
 
 
 def render_footer(force: str | None = None) -> str:
@@ -547,34 +568,24 @@ def render_footer(force: str | None = None) -> str:
     return _svg(w, h, body, "Private by default – if you want to know more, get in touch.", force, rx=12)
 
 
-def render_linkedin(force: str | None = None) -> str:
-    w, h = 230, 46
+def render_pill(text: str, w: int = 230, force: str | None = None) -> str:
+    h = 46
     body = (
-        '<defs><clipPath id="lp"><rect x="1" y="1" width="228" height="44" rx="22"/></clipPath></defs>'
-        '<rect x="1" y="1" width="228" height="44" rx="22" class="card" style="stroke:none"/>'
-        '<rect x="1" y="1" width="228" height="44" rx="22" style="fill:var(--title);fill-opacity:.12;stroke:var(--title);stroke-opacity:.6"/>'
+        f'<defs><clipPath id="lp"><rect x="1" y="1" width="{w - 2}" height="44" rx="22"/></clipPath></defs>'
+        f'<rect x="1" y="1" width="{w - 2}" height="44" rx="22" class="card" style="stroke:none"/>'
+        f'<rect x="1" y="1" width="{w - 2}" height="44" rx="22" style="fill:var(--title);fill-opacity:.12;stroke:var(--title);stroke-opacity:.6"/>'
         '<g clip-path="url(#lp)"><rect class="sweep" x="0" y="0" width="90" height="46" fill="url(#beam)" fill-opacity=".35"/></g>'
-        '<text class="val" x="115" y="28" text-anchor="middle" style="font-size:14px;fill:var(--title)">Connect on LinkedIn  ↗</text>'
+        f'<text class="val" x="{w // 2}" y="28" text-anchor="middle" style="font-size:14px;fill:var(--title)">{text}</text>'
     )
-    return _svg(w, h, body, "Connect on LinkedIn", force, rx=22, frame=False)
+    return _svg(w, h, body, text.removesuffix("  ↗"), force, rx=22, frame=False)
 
 
 PROJECTS = [
-    ("signal-scanner", "24/7 scanner that scores live market data from 0 to 100 and alerts in real time. "
-     "Strategy variants compete in paper trading.", ["24/7", "scoring", "paper trading"], "paper mode", "chart",
-     "API integration · state handling · error recovery"),
-    ("strategy-research-lab", "Cost-aware idea finder: 100 competing strategy variants, a dashboard and a "
-     "strict paper-first release gate.", ["748 tests", "100 variants"], "in development", "flask",
-     "statistical validation · API integration"),
-    ("explainer-video-pipeline", "Self-running studio for short vertical videos: writes, renders, checks, "
-     "schedules and posts on its own, then learns its best posting time.", ["zero cloud cost", "24/7 autopilot"],
-     "runs itself", "film", "API integration · scheduling · safe retries"),
-    ("video-knowledge-pipeline", "Turns saved how-to clips into sourced, searchable notes: frames, on-device "
-     "speech-to-text, and ideas that resurface while I build.", ["on-device speech", "83 tests"], "in use", "notes",
-     "job queue · crash recovery · API integration"),
-    ("multiplayer-stunt-game", "Original multiplayer stunt game: deterministic physics, server-checked "
-     "replays, mobile-first UI, built and playtested by AI agents.", ["1220 tests", "deterministic sim"],
-     "playtest ready", "gamepad", "state sync · session locking · data saving"),
+    ("signal-scanner", "live market scanner, paper trading", "chart", "API integration, state handling, error recovery"),
+    ("strategy-research-lab", "tests 100 strategy variants", "flask", "statistical validation, API integration"),
+    ("explainer-video-pipeline", "self-running short-video studio", "film", "API integration, scheduling, safe retries"),
+    ("video-knowledge-pipeline", "how-to clips into notes", "notes", "job queue, crash recovery, API integration"),
+    ("multiplayer-stunt-game", "with a deterministic physics sim", "gamepad", "state sync, session locking, data saving"),
 ]
 
 
@@ -652,9 +663,24 @@ LOOP = [
     ("Find the gap", "which one did its tests miss?"),
     ("Local AI writes", "a new test, without internet"),
     ("Prove it", "it must catch a planted mistake"),
-    ("Merge or ask", "real code waits for my yes"),
+    ("Merge or ask", "a proven test goes in by itself"),
+]
+LOOP_TITLE = "How my tests improve themselves"
+LOOP_TEXT = ("This is mutation testing: small mistakes are planted in a copy of the code. Where the tests miss one, a local AI writes a "
+             "new test, and it only counts if it catches a planted mistake. It runs on my multiplayer game, which has over 2,800 tests.")
+STORY = [
+    ("bulb", "Why I built it", "Next to my degree I run bots, a game, video tools and a home lab. I wanted one place that shows what runs, "
+     "what broke and what is due next, without opening ten windows."),
+    ("server", "The home lab", "A Mac mini runs open language models with 26 and 30 billion parameters, for my family's own AI chat without any "
+     "cloud AI. It also hosts my bots, and at night a coding model works through small tasks. My account there has no admin rights."),
+    ("shield", "Private by design", "The map can only read, and it runs only on my own machine. Remote commands come from a fixed list. A filter "
+     "removes keys, IP addresses and the names of my own machines before text reaches the screen. The map picture shows sample data."),
+    ("person", "My part", "I set the goals, the safety rules and the look, and I decide what gets built. AI coding agents (Claude Code) write "
+     "most of the code. 969 automated tests plus independent reviews check it."),
 ]
 ICONS |= {
+    "bulb": '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0012 3z"/>',
+    "person": '<circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0115 0"/>',
     "map": '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
     "server": '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/>',
     "loop": '<path d="M20 11a8 8 0 00-14.5-3.5L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0014.5 3.5L20 15"/><path d="M20 20v-5h-5"/>',
