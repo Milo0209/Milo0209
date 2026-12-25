@@ -50,12 +50,18 @@
   <img src="assets/project-multiplayer-stunt-game.svg" height="46" alt="multiplayer-stunt-game – with a deterministic physics sim. Skills: state sync, session locking, data saving" />
 </p>
 
-<p align="center"><img src="assets/sec-art.svg" width="100%" alt="After hours" /></p>
-<p align="center">
+<p align="center"><img src="assets/sec-art.svg" width="100%" alt="ASCII art" /></p>
+<p align="center"><a href="https://milo0209.github.io/ascii-art/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/art-night.gif" />
-    <img src="assets/art-dawn.gif" width="100%" alt="Ember Hollow – an animated winter night drawn entirely in text characters: a campfire, pine trees, a cabin, falling snow and a moon" />
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Milo0209/ascii-art/main/previews/reel-dawn-still.webp" />
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Milo0209/ascii-art/main/previews/reel-night-still.webp" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Milo0209/ascii-art/main/previews/reel-dawn.webp" />
+    <img src="https://raw.githubusercontent.com/Milo0209/ascii-art/main/previews/reel-night.webp" width="100%" alt="A reel of my newest ASCII art pieces, scenes drawn entirely in text characters. Click to open the live gallery." />
   </picture>
+</a></p>
+
+<p align="center">
+  <a href="https://milo0209.github.io/ascii-art/"><img src="assets/art-gallery.svg" height="44" alt="Open the live gallery" /></a>
 </p>
 
 <p align="center"><img src="assets/sec-workflow.svg" width="100%" alt="How I work" /></p>
