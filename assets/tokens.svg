@@ -34,7 +34,7 @@ text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
 <text class="title" x="25" y="33">Claude Code · Tokens</text>
 <text class="big" x="25" y="88">15.85B</text>
 <text class="lbl" x="25" y="108">tokens processed in total</text>
-<text class="tiny" x="25" y="124">98.0M input + output · 15.75B cached</text>
-<text class="lbl" x="300" y="66">Output</text><text class="val" x="470" y="66" text-anchor="end">97.9M</text><text class="lbl" x="300" y="83">Input</text><text class="val" x="470" y="83" text-anchor="end">164.2K</text><text class="lbl" x="300" y="100">Cache read</text><text class="val" x="470" y="100" text-anchor="end">15.08B</text><text class="lbl" x="300" y="117">Cache write</text><text class="val" x="470" y="117" text-anchor="end">670.3M</text>
+<text class="tiny" x="25" y="124">98.1M input + output · 15.75B cached</text>
+<text class="lbl" x="300" y="66">Output</text><text class="val" x="470" y="66" text-anchor="end">97.9M</text><text class="lbl" x="300" y="83">Input</text><text class="val" x="470" y="83" text-anchor="end">164.3K</text><text class="lbl" x="300" y="100">Cache read</text><text class="val" x="470" y="100" text-anchor="end">15.08B</text><text class="lbl" x="300" y="117">Cache write</text><text class="val" x="470" y="117" text-anchor="end">670.9M</text>
 <text class="tiny" x="470" y="196" text-anchor="end">updated 2026-12-31</text>
 </svg>
